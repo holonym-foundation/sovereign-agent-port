@@ -1,0 +1,88 @@
+# Single-Tenant Per-Country / Per-Agency Sovereign Agent Port Stack
+#
+# Designed for isolated sovereign deployment inside a domestic government VPC or
+# on-premise data center. Enforces read-only container filesystems, least-privilege
+# Linux capabilities, internal-only audit persistence, and domestic KMS/HSM bindings.
+
+services:
+  sovereign-port-gateway:
+    build:
+      context: ../..
+      dockerfile: deploy/single-tenant/Dockerfile
+    image: sovereign-agent-port:1.0.0
+    container_name: sovereign-port-gateway
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:noexec,nosuid,size=64m
+    env_file:
+      - ./.env
+    environment:
+      SOVEREIGN_HOST: "0.0.0.0"
+      PORT: "3400"
+      AUDIT_DB_HOST: "audit-ledger-db"
+      AUDIT_DB_PORT: "5432"
+      CONFIDENTIAL_COMPUTE_GATEWAY_URL: "http://confidential-compute-proxy:8443"
+    ports:
+      - "${SOVEREIGN_BIND_IP:-127.0.0.1}:${SOVEREIGN_PORT_EXTERNAL:-3400}:3400"
+    depends_on:
+      audit-ledger-db:
+        condition: service_healthy
+    networks:
+      - sovereign_ingress
+      - sovereign_internal
+
+  audit-ledger-db:
+    image: postgres:16-alpine
+    container_name: sovereign-audit-ledger-db
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_DB: "${AUDIT_DB_NAME:-sovereign_port_audit}"
+      POSTGRES_USER: "${AUDIT_DB_USER:-port_audit_writer}"
+      POSTGRES_PASSWORD: "${AUDIT_DB_PASSWORD:?Set AUDIT_DB_PASSWORD in local .env from domestic secrets manager}"
+    volumes:
+      - sovereign_audit_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${AUDIT_DB_USER:-port_audit_writer} -d ${AUDIT_DB_NAME:-sovereign_port_audit}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sovereign_internal
+
+  confidential-compute-proxy:
+    image: alpine:3.20
+    container_name: sovereign-confidential-compute-proxy
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    command:
+      - /bin/sh
+      - -c
+      - "echo 'Confidential compute sidecar placeholder: bind domestic TEE / private inference endpoint via mTLS' && sleep infinity"
+    environment:
+      ENCLAVE_ATTESTATION_POLICY: "${ENCLAVE_ATTESTATION_POLICY:-strict-sev-snp-v1}"
+      DOMESTIC_INFERENCE_ENDPOINT: "${DOMESTIC_INFERENCE_ENDPOINT:-https://inference.internal.gov.example}"
+      ENFORCE_ZERO_EGRESS: "${ENFORCE_ZERO_EGRESS:-true}"
+    networks:
+      - sovereign_internal
+
+volumes:
+  sovereign_audit_data:
+    driver: local
+
+networks:
+  sovereign_ingress:
+    driver: bridge
+  sovereign_internal:
+    driver: bridge
+    internal: true

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sovereign Agent Port — Cyber Port Authority Demonstrator</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <div class="seal" aria-hidden="true">CPA</div>
+        <div>
+          <p class="eyebrow">SINGLE-TENANT SOVEREIGN AI GOVERNANCE CONSOLE</p>
+          <h1>Sovereign Agent Port Demonstrator</h1>
+        </div>
+      </div>
+      <div class="port-meta" id="port-meta">
+        <span class="badge badge-neutral">Connecting to Port Authority...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="workflow-column">
+      <div class="notice-banner">
+        <strong>Cryptographic Accountability &amp; Hardware-Enforced Authority:</strong>
+        Every action below executes through a fail-closed Cyber Port Authority boundary using W3C Verifiable Credentials,
+        zero-leakage confidential compute digests, FIDO2 hardware passkey write gates, and hash-chained Ed25519 audit receipts.
+      </div>
+
+      <!-- STAGE 1 -->
+      <article class="stage-card" id="stage-1">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Agency Officer Authentication &amp; Mandate Issuance</h2>
+              <p class="subtitle">Verify institutional W3C VC / TrustVC credential and delegate a scoped spend &amp; tool mandate.</p>
+            </div>
+          </div>
+          <span class="badge badge-pending" id="status-stage-1">Ready</span>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Accredited Institutional Credential (TrustVC / W3C VC)</span>
+            <select id="credential-type">
+              <option value="MinistryOfficerCredential">Ministry of Finance Officer (DOA-MOF-2026-8841)</option>
+              <option value="LicensedCustomsBrokerCredential">Licensed Customs Broker (MPA-CB-2026-7719)</option>
+              <option value="CorporateRegistryCredential">Accredited Corporate Registry Entity (UEN-201944812K)</option>
+            </select>
+          </label>
+          <label>
+            <span>Delegated Spend Ceiling (USD)</span>
+            <input type="number" id="spend-ceiling" value="50" min="5" max="250" step="5" />
+          </label>
+          <label>
+            <span>Mandate Lease Expiry (Seconds)</span>
+            <input type="number" id="ttl-seconds" value="3600" min="300" max="86400" step="300" />
+          </label>
+          <label>
+            <span>Supervised Agent Identifier</span>
+            <input type="text" id="agent-id" value="sovereign-customs-auditor-01" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-issue-mandate">Verify W3C Credential &amp; Issue Mandate</button>
+          <button class="btn btn-ghost" id="btn-reset-demo" hidden>Start Fresh Session</button>
+        </div>
+
+        <div class="result-box" id="output-stage-1" hidden></div>
+      </article>
+
+      <!-- STAGE 2 -->
+      <article class="stage-card is-locked" id="stage-2">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Read-Only Confidential Analysis</h2>
+              <p class="subtitle">Auto-runs inside a zero-leakage confidential compute enclave; emits a signed receipt without retaining raw citizen PII.</p>
+            </div>
+          </div>
+          <span class="badge badge-pending" id="status-stage-2">Waiting for Mandate</span>
+        </div>
+
+        <div class="policy-strip">
+          <span>Policy: <strong>Read = Auto-Run (Confidential Enclave)</strong></span>
+          <span>External Egress: <strong>DENIED</strong></span>
+          <span>Cost: <strong>$3.25</strong></span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-run-read" disabled>Execute Confidential Analysis</button>
+          <button class="btn btn-secondary" id="btn-test-ceiling" disabled>Test Spend-Ceiling Guard ($999)</button>
+        </div>
+
+        <div class="result-box" id="output-stage-2" hidden></div>
+      </article>
+
+      <!-- STAGE 3 -->
+      <article class="stage-card is-locked" id="stage-3">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">3</span>
+            <div>
+              <h2>High-Risk Write Interception &amp; Hardware Passkey Approval</h2>
+              <p class="subtitle">Consequential writes pause automatically before execution. The officer must sign an explicit FIDO2 passkey assertion or deny.</p>
+            </div>
+          </div>
+          <span class="badge badge-pending" id="status-stage-3">Waiting for Mandate</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-propose-write" disabled>Agent Proposes Customs Hold Notice ($6.50)</button>
+        </div>
+
+        <div class="approval-gate" id="approval-gate" hidden>
+          <div class="approval-header">
+            <span class="badge badge-warning">EXECUTION PAUSED — HARDWARE PASSKEY REQUIRED</span>
+            <span class="mono" id="proposal-id-label"></span>
+          </div>
+          <p id="proposal-summary"></p>
+          <dl class="kv-grid">
+            <div><dt>Target System</dt><dd id="proposal-target"></dd></div>
+            <div><dt>Estimated Cost</dt><dd id="proposal-cost"></dd></div>
+            <div class="full-span"><dt>Cryptographic Challenge Digest</dt><dd class="mono" id="proposal-digest"></dd></div>
+          </dl>
+          <div class="actions">
+            <button class="btn btn-approve" id="btn-approve-write">Approve with Hardware Passkey (FIDO2)</button>
+            <button class="btn btn-danger-outline" id="btn-deny-write">Deny Write Action</button>
+          </div>
+        </div>
+
+        <div class="result-box" id="output-stage-3" hidden></div>
+      </article>
+
+      <!-- STAGE 4 -->
+      <article class="stage-card is-locked" id="stage-4">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">4</span>
+            <div>
+              <h2>Instant Kill-Switch Revocation &amp; Verified Post-Revocation Refusal</h2>
+              <p class="subtitle">Revoke the delegated mandate mid-flight and prove any subsequent agent attempt fails closed with a signed $0.00 refusal receipt.</p>
+            </div>
+          </div>
+          <span class="badge badge-pending" id="status-stage-4">Waiting for Mandate</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-danger" id="btn-revoke-mandate" disabled>Trigger Instant Kill-Switch Revocation</button>
+          <button class="btn btn-secondary" id="btn-post-revoke-attempt" disabled>Attempt Post-Revocation Agent Call</button>
+        </div>
+
+        <div class="result-box" id="output-stage-4" hidden></div>
+      </article>
+
+      <!-- STAGE 5 -->
+      <article class="stage-card is-locked" id="stage-5">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">5</span>
+            <div>
+              <h2>Independent Receipt Export &amp; Offline Replay Verification</h2>
+              <p class="subtitle">Export the self-contained canonical JSON receipt bundle and verify every SHA-256 link, Ed25519 signature, passkey assertion, and post-revocation invariant offline.</p>
+            </div>
+          </div>
+          <span class="badge badge-pending" id="status-stage-5">Waiting for Mandate</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-export-bundle" disabled>Export Canonical Audit Bundle</button>
+          <button class="btn btn-approve" id="btn-verify-offline" disabled>Verify Bundle Offline (Zero-Network Replay)</button>
+          <button class="btn btn-danger-outline" id="btn-tamper-test" disabled>Tamper Test (Alter 1 Character)</button>
+          <button class="btn btn-ghost" id="btn-download-json" disabled>Download JSON</button>
+        </div>
+
+        <div class="result-box" id="output-stage-5" hidden></div>
+        <details class="json-drawer" id="bundle-drawer" hidden>
+          <summary>Inspect Exported Canonical Audit Receipt Bundle (JSON)</summary>
+          <pre id="bundle-json-preview" class="code-block"></pre>
+        </details>
+      </article>
+    </section>
+
+    <aside class="ledger-column">
+      <div class="ledger-card">
+        <div class="ledger-header">
+          <h2>Active Mandate Telemetry</h2>
+          <span class="badge badge-neutral" id="mandate-status-badge">No Mandate</span>
+        </div>
+        <dl class="telemetry-grid">
+          <div><dt>Mandate ID</dt><dd class="mono" id="tel-mandate-id">—</dd></div>
+          <div><dt>Authority Epoch</dt><dd class="mono" id="tel-epoch">—</dd></div>
+          <div><dt>Spent / Ceiling</dt><dd class="mono" id="tel-budget">$0.00 / $0.00</dd></div>
+          <div><dt>Signed Receipts</dt><dd class="mono" id="tel-receipt-count">0</dd></div>
+        </dl>
+        <div class="budget-bar-track" aria-label="Delegated spend utilization">
+          <div class="budget-bar-fill" id="budget-bar-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="ledger-card">
+        <div class="ledger-header">
+          <h2>Tamper-Evident Receipt Chain</h2>
+          <span class="mono small">SHA-256 + Ed25519</span>
+        </div>
+        <div id="receipt-timeline" class="receipt-timeline">
+          <p class="empty-state">Issue an accredited Agency Officer mandate to begin recording hash-chained receipts.</p>
+        </div>
+      </div>
+
+      <div class="boundary-card">
+        <h3>Governance Boundary Notice</h3>
+        <p>
+          Cryptographic receipts certify <strong>who authorized execution</strong>, <strong>confidential compute isolation</strong>,
+          <strong>hardware passkey approvals</strong>, <strong>spend enforcement</strong>, and <strong>fail-closed revocation</strong>.
+          Domain output accuracy remains an <strong>independent agency assessor seam</strong> prior to final voucher disbursement.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

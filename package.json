@@ -1,0 +1,35 @@
+{
+  "name": "sovereign-agent-port",
+  "version": "1.0.0",
+  "description": "Reference implementation of a Cyber Port Authority for Sovereign AI Governance: hardware-enforced authority, confidential execution receipts, instant kill-switch revocation, offline replay verification, and institutional interoperability connectors.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "demo": "node demo/server.mjs",
+    "test": "node --test demo/test/*.test.mjs connectors/*/test/*.test.mjs",
+    "test:demo": "node --test demo/test/*.test.mjs",
+    "test:connectors": "node --test connectors/*/test/*.test.mjs"
+  },
+  "keywords": [
+    "sovereign-ai",
+    "ai-governance",
+    "cyber-port-authority",
+    "accountable-agents",
+    "imda-aiverify",
+    "moonshot",
+    "trustvc",
+    "w3c-verifiable-credentials",
+    "cryptographic-accountability",
+    "confidential-ai"
+  ],
+  "exports": {
+    "./core/canonical": "./core/canonical.mjs",
+    "./core/port-engine": "./core/port-engine.mjs",
+    "./connectors/accountable-agents": "./connectors/accountable-agents/index.mjs",
+    "./connectors/imda-aiverify-moonshot": "./connectors/imda-aiverify-moonshot/index.mjs",
+    "./connectors/trustvc-w3c": "./connectors/trustvc-w3c/index.mjs"
+  }
+}
