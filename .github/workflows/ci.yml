@@ -1,0 +1,25 @@
+name: Sovereign Agent Port CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Demonstrator & Institutional Connector Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run full test suite
+        run: npm test
+      - name: Verify non-blockchain institutional terminology
+        run: |
+          if grep -rniE '\b(blockchain|cryptocurrency|airdrop|web3|defi|erc-8004|aztec|usdc)\b' README.md docs/ demo/ connectors/ deploy/; then
+            echo "ERROR: Forbidden crypto/blockchain jargon found in institutional surface"
+            exit 1
+          fi
+          echo "Institutional terminology check PASSED"
