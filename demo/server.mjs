@@ -11,6 +11,14 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SovereignAgentPort, verifyReceiptBundleOffline } from '../core/port-engine.mjs';
+import {
+  CARGO_ACTION_CLASSES,
+  ProgrammableCustomsTariffBroker,
+  TRUST_TIER_METADATA,
+  TRUST_TIERS,
+  verifyCustomsReceiptOffline,
+} from '../core/customs-tariff-broker.mjs';
+import { INSTITUTIONAL_CREDENTIAL_TYPES } from '../connectors/trustvc-w3c/index.mjs';
 import { canonicalize } from '../core/canonical.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -95,6 +103,15 @@ export function createDemoServer(options = {}) {
       jurisdiction: options.jurisdiction || process.env.SOVEREIGN_JURISDICTION || 'SG',
       deterministic: Boolean(options.deterministic),
     });
+
+  const makeCustomsBroker = () =>
+    new ProgrammableCustomsTariffBroker({
+      brokerId: options.brokerId || process.env.SOVEREIGN_CUSTOMS_BROKER_ID || 'sovereign-tap-customs-broker-01',
+      defaultPolicyId: options.defaultPolicyId || process.env.SOVEREIGN_CUSTOMS_POLICY_ID || 'BARBADOS-PORT-01',
+      deterministic: Boolean(options.deterministic),
+    });
+
+  let customsBroker = options.customsBroker || makeCustomsBroker();
 
   const server = createServer(async (req, res) => {
     const url = new URL(req.url || '/', 'http://localhost');
@@ -225,6 +242,147 @@ export function createDemoServer(options = {}) {
         return sendJson(res, 200, verification);
       }
 
+      // ---------------------------------------------------------------------
+      // Programmable TAP Customs & Tariff Broker Endpoints
+      // ---------------------------------------------------------------------
+
+      // List jurisdictional Policy-as-Code customs schedules and live treasury telemetry
+      if (method === 'GET' && pathname === '/api/customs/policies') {
+        return sendJson(res, 200, {
+          brokerId: customsBroker.brokerId,
+          brokerIssuerDid: customsBroker.brokerIssuerDid,
+          defaultPolicyId: customsBroker.defaultPolicyId,
+          portPublicKey: customsBroker.portKeyPair.toPublicDescriptor(),
+          officerPasskeyPublicKey: customsBroker.officerPasskeyKeyPair.toPublicDescriptor(),
+          actionClasses: CARGO_ACTION_CLASSES,
+          trustTiers: TRUST_TIER_METADATA,
+          policies: customsBroker.listPolicies(),
+          ledgerSummary: customsBroker.getLedgerSummary(),
+        });
+      }
+
+      // Evaluate a live AI border crossing declaration and issue a signed W3C VC receipt
+      if (method === 'POST' && pathname === '/api/customs/evaluate') {
+        const body = await readJsonBody(req);
+        let sponsorCredential = body.sponsorCredential || null;
+        const requestedTier = body.trustTier || TRUST_TIERS.T2;
+
+        // For interactive simulator evaluations without a pre-signed VC payload,
+        // issue a real accredited TrustVC / W3C VC matching the selected T2/T3 tier.
+        if (!sponsorCredential && body.issueDemoCredential !== false) {
+          if (requestedTier === TRUST_TIERS.T2) {
+            sponsorCredential = customsBroker.issueDemoSponsorCredential({
+              credentialType: INSTITUTIONAL_CREDENTIAL_TYPES.CORPORATE_REGISTRY,
+              subjectOverrides: {
+                id: body.sponsorId || 'urn:gov:corp:INTERACTIVE-COMMERCIAL-01',
+                legalEntityName: body.sponsorName || 'Accredited Cross-Border Commercial Entity Ltd.',
+                jurisdiction: String(body.originJurisdiction || 'GB').toUpperCase(),
+              },
+            });
+          } else if (requestedTier === TRUST_TIERS.T3) {
+            sponsorCredential = customsBroker.issueDemoSponsorCredential({
+              credentialType: INSTITUTIONAL_CREDENTIAL_TYPES.MINISTRY_OFFICER,
+              subjectOverrides: {
+                id: body.sponsorId || 'urn:gov:ministry:INTERACTIVE-SOVEREIGN-01',
+                ministryName: body.sponsorName || 'Accredited Sovereign Ministry Directorate',
+                jurisdiction: String(body.originJurisdiction || 'BB').toUpperCase(),
+              },
+            });
+          }
+        }
+
+        const evaluation = customsBroker.evaluateBorderCrossing({
+          policyId: body.policyId || customsBroker.defaultPolicyId,
+          actionClass: body.actionClass || CARGO_ACTION_CLASSES.DATA_EXPORT_COMMERCIAL,
+          trustTier: requestedTier,
+          sponsorCredential,
+          sponsorId: body.sponsorId || sponsorCredential?.credentialSubject?.id || 'urn:sponsor:unverified',
+          sponsorName: body.sponsorName,
+          agentId: body.agentId || 'sovereign-border-agent-01',
+          originJurisdiction: body.originJurisdiction || 'BB',
+          destinationJurisdiction: body.destinationJurisdiction || 'US',
+          declaredValueCents: body.declaredValueCents ?? '0',
+          imdaSafetyScore:
+            typeof body.imdaSafetyScore === 'number' ? body.imdaSafetyScore : Number(body.imdaSafetyScore),
+          statutoryExemptionRef: body.statutoryExemptionRef,
+          useDemoOfficerPasskey: Boolean(body.useDemoOfficerPasskey),
+          officerCountersignature: body.officerCountersignature,
+          sponsorRevoked: Boolean(body.sponsorRevoked),
+          manifestSummary: body.manifestSummary,
+        });
+
+        const offlineVerification = verifyCustomsReceiptOffline(evaluation.receiptVC, {
+          portPublicKeyPem: customsBroker.portKeyPair.publicKeyPem,
+          officerPasskeyPublicKeyPem: customsBroker.officerPasskeyKeyPair.publicKeyPem,
+        });
+
+        return sendJson(res, evaluation.httpStatus, {
+          ...evaluation,
+          offlineVerification,
+          ledgerSummary: customsBroker.getLedgerSummary(),
+        });
+      }
+
+      // Run one or all built-in executive customs & tariff scenarios
+      if (method === 'POST' && pathname === '/api/customs/scenarios/run') {
+        const body = await readJsonBody(req);
+        const policyId = body.policyId || customsBroker.defaultPolicyId;
+        const scenario = body.scenario || 'all';
+
+        if (scenario === 'all') {
+          const flagship = [
+            'import-commercial-agent',
+            'commercial-data-export-tariff',
+            'restricted-pii-quarantine',
+          ];
+          const runs = flagship.map((id) => customsBroker.runScenario(id, { policyId }));
+          return sendJson(res, 200, {
+            policyId,
+            scenario: 'all',
+            runs,
+            ledgerSummary: customsBroker.getLedgerSummary(),
+          });
+        }
+
+        const run = customsBroker.runScenario(scenario, { policyId });
+        return sendJson(res, 200, {
+          policyId,
+          scenario,
+          run,
+          ledgerSummary: customsBroker.getLedgerSummary(),
+        });
+      }
+
+      // Stateless offline verification of a CustomsClearanceReceipt or BorderQuarantineRefusalReceipt VC
+      if (method === 'POST' && pathname === '/api/customs/verify-receipt') {
+        const body = await readJsonBody(req);
+        const receiptVC = body.receiptVC || body;
+        const verification = verifyCustomsReceiptOffline(receiptVC, {
+          portPublicKeyPem: body.portPublicKeyPem || customsBroker.portKeyPair.publicKeyPem,
+          officerPasskeyPublicKeyPem:
+            body.officerPasskeyPublicKeyPem || customsBroker.officerPasskeyKeyPair.publicKeyPem,
+        });
+        return sendJson(res, 200, verification);
+      }
+
+      // Export signed customs & tariff audit bundle
+      if (method === 'GET' && pathname === '/api/customs/export-bundle') {
+        const bundle = customsBroker.exportCustomsAuditBundle();
+        return sendJson(res, 200, {
+          bundle,
+          canonicalJson: canonicalize(bundle),
+        });
+      }
+
+      // Reset customs broker demo ledger
+      if (method === 'POST' && pathname === '/api/customs/reset') {
+        customsBroker = makeCustomsBroker();
+        return sendJson(res, 200, {
+          reset: true,
+          ledgerSummary: customsBroker.getLedgerSummary(),
+        });
+      }
+
       // Static UI routes
       if (method === 'GET') {
         return await serveStatic(res, pathname);
@@ -247,7 +405,7 @@ export function createDemoServer(options = {}) {
     }
   });
 
-  return { server, portEngine };
+  return { server, portEngine, getCustomsBroker: () => customsBroker };
 }
 
 /**
@@ -256,7 +414,7 @@ export function createDemoServer(options = {}) {
 export async function startDemoServer(options = {}) {
   const host = options.host || process.env.SOVEREIGN_HOST || '127.0.0.1';
   const port = options.port !== undefined ? Number(options.port) : Number(process.env.PORT || 3400);
-  const { server, portEngine } = createDemoServer(options);
+  const { server, portEngine, getCustomsBroker } = createDemoServer(options);
 
   await new Promise((resolveListen, rejectListen) => {
     server.once('error', rejectListen);
@@ -273,6 +431,7 @@ export async function startDemoServer(options = {}) {
   return {
     server,
     portEngine,
+    getCustomsBroker,
     url,
     close: () =>
       new Promise((resolveClose, rejectClose) => {

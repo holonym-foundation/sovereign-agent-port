@@ -447,4 +447,361 @@ $('btn-reset-demo').addEventListener('click', () => {
   window.location.reload();
 });
 
+// ============================================================================
+// Programmable TAP Customs & Tariff Border View
+// ============================================================================
+
+const customsState = {
+  policiesById: new Map(),
+  activePolicyId: 'BARBADOS-PORT-01',
+  portPublicKeyPem: null,
+  officerPasskeyPublicKeyPem: null,
+  lastReceiptVC: null,
+  ledgerSummary: null,
+};
+
+function switchView(viewName) {
+  const isCustoms = viewName === 'customs';
+  $('view-lifecycle').hidden = isCustoms;
+  $('view-customs').hidden = !isCustoms;
+  $('tab-lifecycle').classList.toggle('is-active', !isCustoms);
+  $('tab-customs').classList.toggle('is-active', isCustoms);
+  if (isCustoms && customsState.policiesById.size === 0) {
+    loadCustomsPolicies();
+  }
+}
+
+$('tab-lifecycle').addEventListener('click', () => {
+  window.location.hash = '';
+  switchView('lifecycle');
+});
+$('tab-customs').addEventListener('click', () => {
+  window.location.hash = 'customs';
+  switchView('customs');
+});
+
+function renderPolicyStrip() {
+  const policy = customsState.policiesById.get(customsState.activePolicyId);
+  if (!policy) return;
+  setBadge('customs-active-policy-badge', policy.policyId, 'success');
+  const exportRule = policy.actionSchedules.DATA_EXPORT_COMMERCIAL;
+  const apiRule = policy.actionSchedules.API_SERVICE_EXPORT;
+  $('customs-policy-strip').innerHTML = `
+    <span>Authority: <strong>${escapeHtml(policy.portAuthorityName)}</strong></span>
+    <span>Commercial Export Tariff: <strong>${(exportRule.exportTariffBps / 100).toFixed(2)}%</strong></span>
+    <span>Port Inspection Fee: <strong>${(exportRule.portInspectionFeeBps / 100).toFixed(2)}%</strong></span>
+    <span>API Service VAT/GST: <strong>${(apiRule.vatBps / 100).toFixed(2)}%</strong></span>
+    <span>IMDA Safety Min: <strong>${policy.minImdaSafetyScore}/100</strong></span>
+    <span>1:K Slots (T2/T3): <strong>${policy.slotLimitsByTier.T2} / ${policy.slotLimitsByTier.T3}</strong></span>
+  `;
+}
+
+function renderCustomsLedger() {
+  const summary = customsState.ledgerSummary;
+  if (!summary) return;
+  setBadge('customs-epoch-badge', `Epoch ${summary.authorityEpoch}`, 'success');
+  $('customs-tel-cleared').textContent = String(summary.totalCleared);
+  $('customs-tel-quarantined').textContent = String(summary.totalQuarantined);
+  $('customs-tel-slots').textContent = String(summary.activeAgentSlotCount);
+  $('customs-tel-revoked').textContent = String(summary.revokedSponsorCount);
+
+  const policy = customsState.policiesById.get(customsState.activePolicyId);
+  const currency = policy?.currency || 'USD';
+  const currencyTotals = summary.totalsByCurrency?.[currency] || Object.values(summary.totalsByCurrency || {})[0];
+  $('customs-tel-treasury').textContent = currencyTotals ? currencyTotals.formatted.treasuryTax : '$0.00';
+  $('customs-tel-portfee').textContent = currencyTotals ? currencyTotals.formatted.portFee : '$0.00';
+
+  const container = $('customs-receipt-timeline');
+  const receipts = summary.recentReceipts || [];
+  if (receipts.length === 0) {
+    container.innerHTML =
+      '<p class="empty-state">Execute a scenario or border declaration to record signed W3C Verifiable Credential customs receipts.</p>';
+    return;
+  }
+
+  container.innerHTML = receipts
+    .map((vc, idx) => {
+      const s = vc.credentialSubject;
+      const cls = s.cleared ? 'is-approved' : 'is-refusal';
+      const split = s.statutoryTariffSplit;
+      return `
+        <div class="receipt-item ${cls}" data-customs-idx="${idx}" style="cursor: pointer;">
+          <div class="receipt-top">
+            <strong class="mono">#${s.sequence} ${escapeHtml(s.decision)}</strong>
+            <span class="mono">${escapeHtml(split.formatted.gross)}</span>
+          </div>
+          <div class="receipt-meta">
+            <div><strong>${escapeHtml(s.actionClass)}</strong> (${escapeHtml(s.policyId)} · ${escapeHtml(s.trustTier)})</div>
+            <div>Tariff: <strong>${escapeHtml(split.formatted.treasuryTax)}</strong> · Port: <strong>${escapeHtml(split.formatted.portFee)}</strong></div>
+            <div class="mono">VC Hash: ${escapeHtml(shortHash(s.receiptHash))}</div>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  container.querySelectorAll('[data-customs-idx]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const idx = Number(el.getAttribute('data-customs-idx'));
+      const vc = receipts[idx];
+      if (vc) {
+        renderCustomsReceiptPanel({
+          title: `Inspected Receipt #${vc.credentialSubject.sequence} (${vc.credentialSubject.receiptType})`,
+          receiptVC: vc,
+          offlineVerification: null,
+        });
+      }
+    });
+  });
+}
+
+function renderCustomsVerificationChecks(title, verification) {
+  const el = $('customs-verify-output');
+  el.hidden = false;
+  el.className = `result-box ${verification.valid ? 'is-ok' : 'is-error'}`;
+  const checksHtml = verification.checks
+    .map(
+      (c) => `<li><span class="mono">${escapeHtml(c.name)}</span><strong>${c.passed ? 'PASS' : 'FAIL'}</strong></li>`
+    )
+    .join('');
+  const errHtml =
+    verification.errors.length > 0
+      ? `<div style="margin-top:8px;"><strong>Detected Violations:</strong><ul>${verification.errors
+          .map((e) => `<li>${escapeHtml(e)}</li>`)
+          .join('')}</ul></div>`
+      : '';
+  el.innerHTML = `<strong>${escapeHtml(title)}</strong><ul class="check-list">${checksHtml}</ul>${errHtml}`;
+}
+
+function renderCustomsReceiptPanel({ title, summaryText, receiptVC, offlineVerification }) {
+  customsState.lastReceiptVC = receiptVC;
+  $('customs-result-empty').hidden = true;
+  $('customs-result-panel').hidden = false;
+
+  const s = receiptVC.credentialSubject;
+  const split = s.statutoryTariffSplit;
+
+  setBadge(
+    'customs-decision-badge',
+    s.cleared ? 'CLEARED · W3C VC ISSUED' : 'QUARANTINED · REFUSED',
+    s.cleared ? 'success' : 'danger'
+  );
+
+  const banner = $('customs-decision-banner');
+  banner.className = `result-box ${s.cleared ? 'is-ok' : 'is-error'}`;
+  const refusalHtml =
+    s.refusalReasons && s.refusalReasons.length > 0
+      ? `<div style="margin-top:6px;"><strong>Deterministic Refusal Codes:</strong> <span class="mono">${escapeHtml(s.refusalReasons.join(', '))}</span></div>`
+      : '';
+  const capsHtml =
+    s.grantedCapabilities && s.grantedCapabilities.length > 0
+      ? `<div style="margin-top:6px;"><strong>Granted Scoped Capabilities:</strong> <span class="mono">${escapeHtml(s.grantedCapabilities.join(' · '))}</span></div>`
+      : '';
+  const dualSignHtml = s.dualSignRequired
+    ? `<div style="margin-top:4px;"><strong>Dual-Sign Inspection:</strong> IMDA ${escapeHtml(String(s.imdaSafetyScore))}/${escapeHtml(String(s.imdaSafetyThreshold))} + Customs Officer FIDO2 Passkey (${s.dualSignSatisfied ? 'VERIFIED' : 'REQUIRED / FAILED'})</div>`
+    : `<div style="margin-top:4px;"><strong>IMDA AI Verify Safety Score:</strong> ${escapeHtml(String(s.imdaSafetyScore ?? 'N/A'))}/${escapeHtml(String(s.imdaSafetyThreshold))} (${s.imdaSafetyPassed ? 'PASS' : 'FAIL'})</div>`;
+
+  banner.innerHTML = `
+    <strong>${escapeHtml(title || s.receiptType)}</strong>
+    ${summaryText ? `<p style="margin:6px 0 4px;">${escapeHtml(summaryText)}</p>` : ''}
+    <div class="mono" style="margin-top:4px;">
+      Receipt ID: ${escapeHtml(s.receiptId)} | Policy: ${escapeHtml(s.policyId)} | Trust Tier: ${escapeHtml(s.trustTier)} | Slots: ${s.slotAllocation.activeSlotsUsed}/${s.slotAllocation.maxSlotsCap}
+    </div>
+    ${dualSignHtml}
+    ${capsHtml}
+    ${refusalHtml}
+  `;
+
+  $('split-gross').textContent = split.formatted.gross;
+  $('split-gross-cents').textContent = `${split.grossCents} cents`;
+  $('split-treasury').textContent = split.formatted.treasuryTax;
+  $('split-treasury-detail').textContent = `Tariff ${split.exportTariffBps} bps (${split.formatted.exportTariff}) + VAT ${split.vatBps} bps (${split.formatted.vat})`;
+  $('split-port').textContent = split.formatted.portFee;
+  $('split-port-detail').textContent = `${split.portInspectionFeeBps} bps (${split.portFeeCents} cents)`;
+  $('split-net').textContent = split.formatted.exporterNet;
+  $('split-net-cents').textContent = `${split.exporterNetCents} cents`;
+
+  $('customs-invariant-strip').innerHTML = `
+    <span>BigInt Conservation Invariant: <strong>${escapeHtml(split.grossCents)} === ${escapeHtml(split.exporterNetCents)} + ${escapeHtml(split.treasuryTaxCents)} + ${escapeHtml(split.portFeeCents)}</strong> (${split.invariantVerified ? 'VERIFIED' : 'FAILED'})</span>
+    <span>Treasury Account: <strong class="mono">${escapeHtml(s.treasurySettlementRouting.treasuryAccount || 'N/A')}</strong></span>
+    <span>Settlement: <strong>${escapeHtml(s.treasurySettlementRouting.settlementStatus)}</strong></span>
+  `;
+
+  $('customs-vc-json').textContent = JSON.stringify(receiptVC, null, 2);
+
+  if (offlineVerification) {
+    renderCustomsVerificationChecks(
+      offlineVerification.valid
+        ? `Offline W3C VC Verification PASSED (${s.receiptType})`
+        : 'Offline W3C VC Verification FAILED',
+      offlineVerification
+    );
+  } else {
+    $('customs-verify-output').hidden = true;
+  }
+}
+
+async function loadCustomsPolicies() {
+  const res = await api('/api/customs/policies');
+  if (!res.ok) return;
+  customsState.policiesById.clear();
+  for (const p of res.data.policies) {
+    customsState.policiesById.set(p.policyId, p);
+  }
+  customsState.activePolicyId = res.data.defaultPolicyId || 'BARBADOS-PORT-01';
+  customsState.portPublicKeyPem = res.data.portPublicKey?.publicKeyPem || null;
+  customsState.officerPasskeyPublicKeyPem = res.data.officerPasskeyPublicKey?.publicKeyPem || null;
+  customsState.ledgerSummary = res.data.ledgerSummary;
+  $('customs-policy-select').value = customsState.activePolicyId;
+  renderPolicyStrip();
+  renderCustomsLedger();
+}
+
+async function runCustomsScenario(scenarioId) {
+  setBadge('customs-scenario-badge', 'Running...', 'warning');
+  const res = await api('/api/customs/scenarios/run', {
+    method: 'POST',
+    body: JSON.stringify({
+      scenario: scenarioId,
+      policyId: customsState.activePolicyId,
+    }),
+  });
+  if (!res.ok) {
+    setBadge('customs-scenario-badge', 'Error', 'danger');
+    return;
+  }
+  customsState.ledgerSummary = res.data.ledgerSummary;
+  renderCustomsLedger();
+
+  if (scenarioId === 'all' && Array.isArray(res.data.runs)) {
+    const lastRun = res.data.runs[res.data.runs.length - 1];
+    setBadge('customs-scenario-badge', `All ${res.data.runs.length} Flagship Scenarios Complete`, 'success');
+    const overview = res.data.runs
+      .map((r, i) => `Scenario ${i + 1} (${r.result.decision}): ${r.summary}`)
+      .join(' | ');
+    renderCustomsReceiptPanel({
+      title: `Completed All 3 Flagship Scenarios (Showing Scenario 3 Receipt)`,
+      summaryText: overview,
+      receiptVC: lastRun.result.receiptVC,
+      offlineVerification: lastRun.offlineVerification,
+    });
+    return;
+  }
+
+  const run = res.data.run;
+  setBadge(
+    'customs-scenario-badge',
+    run.result.cleared ? 'Scenario Cleared' : 'Scenario Quarantined',
+    run.result.cleared ? 'success' : 'danger'
+  );
+  renderCustomsReceiptPanel({
+    title: run.title,
+    summaryText: run.summary,
+    receiptVC: run.result.receiptVC,
+    offlineVerification: run.offlineVerification,
+  });
+}
+
+$('customs-policy-select').addEventListener('change', (e) => {
+  customsState.activePolicyId = e.target.value;
+  renderPolicyStrip();
+  renderCustomsLedger();
+});
+
+$('btn-scn-import').addEventListener('click', () => runCustomsScenario('import-commercial-agent'));
+$('btn-scn-export').addEventListener('click', () => runCustomsScenario('commercial-data-export-tariff'));
+$('btn-scn-pii').addEventListener('click', () => runCustomsScenario('restricted-pii-quarantine'));
+$('btn-scn-revoked').addEventListener('click', () => runCustomsScenario('revoked-kya-quarantine'));
+$('btn-scn-dualsign').addEventListener('click', () => runCustomsScenario('dual-sign-model-weights'));
+$('btn-customs-run-all').addEventListener('click', () => runCustomsScenario('all'));
+
+$('btn-sim-evaluate').addEventListener('click', async () => {
+  const payload = {
+    policyId: customsState.activePolicyId,
+    actionClass: $('sim-action-class').value,
+    trustTier: $('sim-trust-tier').value,
+    declaredValueCents: $('sim-value-cents').value.trim() || '0',
+    imdaSafetyScore: Number($('sim-imda-score').value),
+    originJurisdiction: $('sim-origin').value.trim().toUpperCase() || 'BB',
+    agentId: $('sim-agent-id').value.trim() || 'custom-border-agent-01',
+    statutoryExemptionRef: $('sim-exemption-ref').value.trim() || undefined,
+    useDemoOfficerPasskey: $('sim-officer-passkey').checked,
+    sponsorRevoked: $('sim-sponsor-revoked').checked,
+  };
+
+  const res = await api('/api/customs/evaluate', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+
+  if (res.data.ledgerSummary) {
+    customsState.ledgerSummary = res.data.ledgerSummary;
+    renderCustomsLedger();
+  }
+  if (res.data.receiptVC) {
+    renderCustomsReceiptPanel({
+      title: `Custom Declaration Evaluation — ${res.data.decision} (HTTP ${res.status})`,
+      summaryText: res.data.cleared
+        ? `Border crossing cleared under ${res.data.policyId} with exact BigInt tariff split.`
+        : `Border crossing failed closed and quarantined with $0.00 transferred.`,
+      receiptVC: res.data.receiptVC,
+      offlineVerification: res.data.offlineVerification,
+    });
+  }
+});
+
+$('btn-customs-verify-vc').addEventListener('click', async () => {
+  if (!customsState.lastReceiptVC) return;
+  const res = await api('/api/customs/verify-receipt', {
+    method: 'POST',
+    body: JSON.stringify({
+      receiptVC: customsState.lastReceiptVC,
+      portPublicKeyPem: customsState.portPublicKeyPem,
+      officerPasskeyPublicKeyPem: customsState.officerPasskeyPublicKeyPem,
+    }),
+  });
+  renderCustomsVerificationChecks(
+    res.data.valid
+      ? 'Offline W3C VC Receipt Verification PASSED (Zero-Network Replay)'
+      : 'Offline W3C VC Receipt Verification FAILED',
+    res.data
+  );
+});
+
+$('btn-customs-tamper-vc').addEventListener('click', async () => {
+  if (!customsState.lastReceiptVC) return;
+  const tampered = structuredClone(customsState.lastReceiptVC);
+  const currentNet = BigInt(tampered.credentialSubject.statutoryTariffSplit.exporterNetCents || '0');
+  tampered.credentialSubject.statutoryTariffSplit.exporterNetCents = (currentNet + 1n).toString();
+  const res = await api('/api/customs/verify-receipt', {
+    method: 'POST',
+    body: JSON.stringify({
+      receiptVC: tampered,
+      portPublicKeyPem: customsState.portPublicKeyPem,
+      officerPasskeyPublicKeyPem: customsState.officerPasskeyPublicKeyPem,
+    }),
+  });
+  renderCustomsVerificationChecks(
+    'Tamper Simulation (+1 Cent Altered on Exporter Net) — Offline Verifier Caught Forgery',
+    res.data
+  );
+});
+
+$('btn-customs-reset').addEventListener('click', async () => {
+  const res = await api('/api/customs/reset', { method: 'POST' });
+  if (res.ok) {
+    customsState.ledgerSummary = res.data.ledgerSummary;
+    customsState.lastReceiptVC = null;
+    $('customs-result-empty').hidden = false;
+    $('customs-result-panel').hidden = true;
+    setBadge('customs-decision-badge', 'Awaiting Evaluation', 'pending');
+    setBadge('customs-scenario-badge', 'Ready', 'pending');
+    renderCustomsLedger();
+  }
+});
+
 loadHealth();
+loadCustomsPolicies();
+if (window.location.hash === '#customs') {
+  switchView('customs');
+}

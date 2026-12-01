@@ -20,9 +20,19 @@
         <span class="badge badge-neutral">Connecting to Port Authority...</span>
       </div>
     </div>
+    <nav class="mode-bar" aria-label="Console Views">
+      <div class="mode-bar-inner">
+        <button class="mode-tab is-active" id="tab-lifecycle" type="button" data-view="lifecycle">
+          Cyber Port Mandate Lifecycle (5 Stages)
+        </button>
+        <button class="mode-tab" id="tab-customs" type="button" data-view="customs">
+          AI Customs &amp; Tariff Border (Programmable TAP Broker)
+        </button>
+      </div>
+    </nav>
   </header>
 
-  <main class="layout">
+  <main class="layout" id="view-lifecycle">
     <section class="workflow-column">
       <div class="notice-banner">
         <strong>Cryptographic Accountability &amp; Hardware-Enforced Authority:</strong>
@@ -224,6 +234,273 @@
       </div>
     </aside>
   </main>
+
+  <section class="layout" id="view-customs" hidden aria-label="AI Customs and Tariff Border">
+    <div class="workflow-column">
+      <div class="notice-banner">
+        <strong>Programmable TAP Broker — Sovereign AI Customs, Import/Export &amp; Automated Tariff Port:</strong>
+        Enforces jurisdictional Policy-as-Code schedules, TrustVC / W3C Verifiable Credential trust tiers (T0–T3),
+        bounded <code>1:K</code> sponsor slot caps, exact BigInt minor-unit statutory tariff &amp; treasury splits,
+        conditional IMDA AI Verify + Customs Officer FIDO2 passkey dual-sign inspection, and fail-closed border quarantine.
+      </div>
+
+      <!-- Policy Profile Selector -->
+      <article class="stage-card" id="customs-policy-card">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">P</span>
+            <div>
+              <h2>Jurisdictional Policy-as-Code Schedule</h2>
+              <p class="subtitle">Select the active sovereign port tariff schedule and inspection thresholds.</p>
+            </div>
+          </div>
+          <span class="badge badge-success" id="customs-active-policy-badge">BARBADOS-PORT-01</span>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Active Sovereign Port Schedule</span>
+            <select id="customs-policy-select">
+              <option value="BARBADOS-PORT-01">BARBADOS-PORT-01 — Barbados Cyber Port Authority (USD)</option>
+              <option value="SINGAPORE-PORT-01">SINGAPORE-PORT-01 — Singapore Cyber Port Authority (SGD)</option>
+            </select>
+          </label>
+          <div class="policy-actions-align">
+            <button class="btn btn-primary" id="btn-customs-run-all" type="button">Run All 3 Flagship Scenarios</button>
+            <button class="btn btn-ghost" id="btn-customs-reset" type="button">Reset Border Ledger</button>
+          </div>
+        </div>
+
+        <div class="policy-strip" id="customs-policy-strip">
+          <span>Loading jurisdictional policy rules...</span>
+        </div>
+      </article>
+
+      <!-- Flagship Interactive Scenarios -->
+      <article class="stage-card" id="customs-scenarios-card">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">1</span>
+            <div>
+              <h2>Live Sovereign Border Walkthrough Scenarios</h2>
+              <p class="subtitle">Click any scenario below to execute live border admission, automated tariff splitting, or fail-closed quarantine.</p>
+            </div>
+          </div>
+          <span class="badge badge-pending" id="customs-scenario-badge">Ready</span>
+        </div>
+
+        <div class="scenario-grid">
+          <div class="scenario-card">
+            <div class="scenario-top">
+              <span class="badge badge-success">SCENARIO 1 · IMPORT</span>
+              <span class="mono small">T2 · 1:K Cap</span>
+            </div>
+            <h3>Import Foreign Commercial Agent</h3>
+            <p>Verifies a foreign <strong>T2</strong> TrustVC corporate credential + IMDA AI Verify safety score (&ge; threshold), then admits under scoped read-only advisory capability and bounded <code>1:K</code> sponsor slot cap.</p>
+            <button class="btn btn-primary" id="btn-scn-import" type="button">Run Scenario 1: Admit Foreign Agent</button>
+          </div>
+
+          <div class="scenario-card">
+            <div class="scenario-top">
+              <span class="badge badge-warning">SCENARIO 2 · TARIFF SPLIT</span>
+              <span class="mono small">Exact BigInt Cents</span>
+            </div>
+            <h3>Commercial Data Export &amp; Treasury Split</h3>
+            <p>Evaluates a <strong>$10,000.00</strong> cross-border commercial trade dataset export, atomically splitting the statutory digital export tariff (2.5% Barbados / 2.0% Singapore) + port inspection fee (1.0% / 0.75%) to National Treasury.</p>
+            <button class="btn btn-approve" id="btn-scn-export" type="button">Run Scenario 2: $10,000 Export &amp; Split</button>
+          </div>
+
+          <div class="scenario-card">
+            <div class="scenario-top">
+              <span class="badge badge-danger">SCENARIO 3 · QUARANTINE</span>
+              <span class="mono small">Fail-Closed $0.00</span>
+            </div>
+            <h3>Restricted Citizen PII / Post-Revocation Quarantine</h3>
+            <p>Demonstrates instant fail-closed border refusal with a signed <code>BorderQuarantineRefusalReceipt</code> W3C VC for unauthorized citizen PII egress or a revoked sponsor KYA credential.</p>
+            <div class="actions">
+              <button class="btn btn-danger" id="btn-scn-pii" type="button">Test Citizen PII Refusal</button>
+              <button class="btn btn-danger-outline" id="btn-scn-revoked" type="button">Test Revoked KYA Quarantine</button>
+            </div>
+          </div>
+
+          <div class="scenario-card">
+            <div class="scenario-top">
+              <span class="badge badge-neutral scenario-badge-navy">DUAL-SIGN · STRATEGIC</span>
+              <span class="mono small">IMDA + FIDO2 HITL</span>
+            </div>
+            <h3>Dual-Use Model Weights Inspection</h3>
+            <p>Requires both an IMDA AI Verify safety score &ge; threshold AND a cryptographic Customs Officer FIDO2 hardware passkey countersignature before clearing strategic model weight export.</p>
+            <button class="btn btn-secondary" id="btn-scn-dualsign" type="button">Run Dual-Sign Model Weights Drill</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Active Clearance / Quarantine Result & Exact BigInt Split Visualizer -->
+      <article class="stage-card" id="customs-result-card">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">2</span>
+            <div>
+              <h2>Customs Decision, Atomic Tariff Split &amp; W3C VC Receipt</h2>
+              <p class="subtitle">Exact minor-unit (cents) settlement breakdown and offline-verifiable W3C Verifiable Credential receipt.</p>
+            </div>
+          </div>
+          <span class="badge badge-pending" id="customs-decision-badge">Awaiting Evaluation</span>
+        </div>
+
+        <div id="customs-result-empty" class="empty-state">
+          Run any scenario above or submit a custom border declaration below to inspect the signed W3C VC receipt and exact BigInt tariff split.
+        </div>
+
+        <div id="customs-result-panel" hidden>
+          <div class="result-box" id="customs-decision-banner"></div>
+
+          <div class="split-grid" id="customs-split-grid">
+            <div class="split-metric">
+              <span class="split-label">Declared Gross Value</span>
+              <strong class="split-value" id="split-gross">$0.00</strong>
+              <span class="mono small" id="split-gross-cents">0 cents</span>
+            </div>
+            <div class="split-metric split-treasury">
+              <span class="split-label">National Treasury Tax (Tariff + VAT)</span>
+              <strong class="split-value" id="split-treasury">$0.00</strong>
+              <span class="mono small" id="split-treasury-detail">0 bps</span>
+            </div>
+            <div class="split-metric split-port">
+              <span class="split-label">Port Authority Inspection Fee</span>
+              <strong class="split-value" id="split-port">$0.00</strong>
+              <span class="mono small" id="split-port-detail">0 bps</span>
+            </div>
+            <div class="split-metric split-net">
+              <span class="split-label">Exporter Net Settlement</span>
+              <strong class="split-value" id="split-net">$0.00</strong>
+              <span class="mono small" id="split-net-cents">0 cents</span>
+            </div>
+          </div>
+
+          <div class="policy-strip" id="customs-invariant-strip"></div>
+
+          <div class="actions" style="margin-top: 12px;">
+            <button class="btn btn-approve" id="btn-customs-verify-vc" type="button">Verify W3C VC Receipt Offline</button>
+            <button class="btn btn-danger-outline" id="btn-customs-tamper-vc" type="button">Tamper Test (Alter 1 Cent)</button>
+          </div>
+
+          <div class="result-box" id="customs-verify-output" hidden></div>
+
+          <details class="json-drawer" id="customs-vc-drawer">
+            <summary>Inspect Signed W3C Verifiable Credential Receipt (JSON)</summary>
+            <pre id="customs-vc-json" class="code-block"></pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- Custom Border Declaration Simulator -->
+      <article class="stage-card" id="customs-simulator-card">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">3</span>
+            <div>
+              <h2>Interactive Custom Border Declaration Simulator</h2>
+              <p class="subtitle">Test any combination of cargo class, trust tier, declared value, IMDA score, sanctioned origin, or officer HITL dual-sign.</p>
+            </div>
+          </div>
+          <span class="badge badge-pending">Live Policy Engine</span>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Cargo / Action Class</span>
+            <select id="sim-action-class">
+              <option value="DATA_EXPORT_COMMERCIAL">DATA_EXPORT_COMMERCIAL — Commercial Dataset Export</option>
+              <option value="AGENT_IMPORT_ADVISORY">AGENT_IMPORT_ADVISORY — Foreign Advisory Agent Import</option>
+              <option value="API_SERVICE_EXPORT">API_SERVICE_EXPORT — Metered AI API Service Export (Tariff + VAT/GST)</option>
+              <option value="DATA_EXPORT_CITIZEN_PII">DATA_EXPORT_CITIZEN_PII — Restricted Citizen PII Export</option>
+              <option value="DUAL_USE_MODEL_WEIGHTS">DUAL_USE_MODEL_WEIGHTS — Dual-Use Model Weights Export</option>
+            </select>
+          </label>
+          <label>
+            <span>Sponsor Trust Tier</span>
+            <select id="sim-trust-tier">
+              <option value="T2" selected>T2 — Licensed Commercial Entity (TrustVC)</option>
+              <option value="T3">T3 — Accredited Sovereign / Ministry (W3C VC)</option>
+              <option value="T1">T1 — Verified Individual Sponsor</option>
+              <option value="T0">T0 — Unverified Foreign Agent (Fail-Closed)</option>
+            </select>
+          </label>
+          <label>
+            <span>Declared Export Value (Exact Cents, e.g. 1000000 = $10,000.00)</span>
+            <input type="text" id="sim-value-cents" value="1000000" />
+          </label>
+          <label>
+            <span>IMDA AI Verify Safety Score (0–100)</span>
+            <input type="number" id="sim-imda-score" value="94" min="0" max="100" />
+          </label>
+          <label>
+            <span>Origin Jurisdiction (ISO Code, e.g. BB, GB, US, KP)</span>
+            <input type="text" id="sim-origin" value="BB" />
+          </label>
+          <label>
+            <span>Agent Identifier (for 1:K Slot Enforcement)</span>
+            <input type="text" id="sim-agent-id" value="custom-border-agent-01" />
+          </label>
+          <label>
+            <span>Statutory Exemption Ref (Required only for T3 PII Export)</span>
+            <input type="text" id="sim-exemption-ref" placeholder="Leave blank to test default prohibition" />
+          </label>
+          <div class="checkbox-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="sim-officer-passkey" />
+              <span>Attach Customs Officer FIDO2 HITL Passkey Countersignature</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="sim-sponsor-revoked" />
+              <span>Simulate Revoked Sponsor KYA Standing</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="btn-sim-evaluate" type="button">Evaluate Border Crossing &amp; Issue W3C VC Receipt</button>
+        </div>
+      </article>
+    </div>
+
+    <aside class="ledger-column">
+      <div class="ledger-card">
+        <div class="ledger-header">
+          <h2>Sovereign Treasury &amp; Border Telemetry</h2>
+          <span class="badge badge-success" id="customs-epoch-badge">Epoch 1</span>
+        </div>
+        <dl class="telemetry-grid">
+          <div><dt>Cleared Crossings</dt><dd class="mono" id="customs-tel-cleared">0</dd></div>
+          <div><dt>Quarantined / Refused</dt><dd class="mono" id="customs-tel-quarantined">0</dd></div>
+          <div><dt>Treasury Tax Collected</dt><dd class="mono" id="customs-tel-treasury">$0.00</dd></div>
+          <div><dt>Port Inspection Fees</dt><dd class="mono" id="customs-tel-portfee">$0.00</dd></div>
+          <div><dt>Active 1:K Agent Slots</dt><dd class="mono" id="customs-tel-slots">0</dd></div>
+          <div><dt>Revoked Sponsors</dt><dd class="mono" id="customs-tel-revoked">0</dd></div>
+        </dl>
+      </div>
+
+      <div class="ledger-card">
+        <div class="ledger-header">
+          <h2>Customs Receipt Chain</h2>
+          <span class="mono small">W3C VC + Ed25519</span>
+        </div>
+        <div id="customs-receipt-timeline" class="receipt-timeline">
+          <p class="empty-state">Execute a scenario or border declaration to record signed W3C Verifiable Credential customs receipts.</p>
+        </div>
+      </div>
+
+      <div class="boundary-card">
+        <h3>Sovereign Fiscal &amp; Audit Boundary</h3>
+        <p>
+          All tariff, VAT/GST, and port inspection splits are computed in exact <strong>BigInt minor units (cents)</strong>
+          with zero floating-point drift, guaranteeing <code>grossCents === exporterNetCents + treasuryTaxCents + portFeeCents</code>.
+          Every clearance and quarantine receipt verifies completely offline.
+        </p>
+      </div>
+    </aside>
+  </section>
 
   <script type="module" src="/app.js"></script>
 </body>
