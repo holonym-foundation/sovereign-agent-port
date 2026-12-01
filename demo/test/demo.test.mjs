@@ -7,6 +7,7 @@ import {
   signRevocationOrder,
   verifyReceiptBundleOffline,
 } from '../../core/port-engine.mjs';
+import { verifyCustomsAuditBundleOffline } from '../../core/customs-tariff-broker.mjs';
 import { startDemoServer } from '../server.mjs';
 
 test('SovereignAgentPort completes full 5-stage lifecycle and passes offline replay verification', () => {
@@ -230,6 +231,121 @@ test('Demonstrator HTTP server serves UI and completes full REST API lifecycle c
     assert.equal(verification.valid, true);
     assert.equal(verification.summary.totalBilledUsd, 9.75);
     assert.equal(verification.summary.postRevocationRefusalCount, 1);
+  } finally {
+    await srv.close();
+  }
+});
+
+test('Demonstrator HTTP server exposes Programmable TAP Customs & Tariff API and runs all 3 flagship scenarios cleanly', async () => {
+  const srv = await startDemoServer({ port: 0, deterministic: true });
+  try {
+    // 1. UI includes AI Customs & Tariff Border view
+    const htmlRes = await fetch(`${srv.url}/`);
+    assert.equal(htmlRes.status, 200);
+    const html = await htmlRes.text();
+    assert.ok(html.includes('AI Customs &amp; Tariff Border'));
+    assert.ok(html.includes('BARBADOS-PORT-01'));
+    assert.ok(html.includes('SINGAPORE-PORT-01'));
+
+    // 2. GET /api/customs/policies returns jurisdictional schedules
+    const polRes = await fetch(`${srv.url}/api/customs/policies`);
+    assert.equal(polRes.status, 200);
+    const polData = await polRes.json();
+    assert.equal(polData.defaultPolicyId, 'BARBADOS-PORT-01');
+    assert.ok(polData.policies.some((p) => p.policyId === 'BARBADOS-PORT-01'));
+    assert.ok(polData.policies.some((p) => p.policyId === 'SINGAPORE-PORT-01'));
+
+    // 3. POST /api/customs/scenarios/run executes all 3 flagship scenarios
+    const allRes = await fetch(`${srv.url}/api/customs/scenarios/run`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ scenario: 'all', policyId: 'BARBADOS-PORT-01' }),
+    });
+    assert.equal(allRes.status, 200);
+    const allData = await allRes.json();
+    assert.equal(allData.runs.length, 3);
+
+    // Scenario 1: Foreign T2 agent import cleared
+    assert.equal(allData.runs[0].result.cleared, true);
+    assert.equal(allData.runs[0].offlineVerification.valid, true);
+
+    // Scenario 2: $10,000.00 commercial export split ($250 tariff + $100 port fee + $9,650 net)
+    const expSplit = allData.runs[1].result.tariffSplit;
+    assert.equal(allData.runs[1].result.cleared, true);
+    assert.equal(expSplit.grossCents, '1000000');
+    assert.equal(expSplit.exportTariffCents, '25000');
+    assert.equal(expSplit.portFeeCents, '10000');
+    assert.equal(expSplit.exporterNetCents, '965000');
+    assert.equal(allData.runs[1].offlineVerification.valid, true);
+
+    // Scenario 3: Citizen PII export quarantined fail-closed ($0.00)
+    assert.equal(allData.runs[2].result.cleared, false);
+    assert.equal(allData.runs[2].result.quarantined, true);
+    assert.equal(allData.runs[2].result.tariffSplit.grossCents, '0');
+    assert.equal(allData.runs[2].offlineVerification.valid, true);
+
+    // 4. POST /api/customs/evaluate tests live clearance & fail-closed T0 refusal
+    const evalClearRes = await fetch(`${srv.url}/api/customs/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        policyId: 'SINGAPORE-PORT-01',
+        actionClass: 'DATA_EXPORT_COMMERCIAL',
+        trustTier: 'T2',
+        declaredValueCents: '1000000',
+        imdaSafetyScore: 93,
+        originJurisdiction: 'SG',
+        destinationJurisdiction: 'US',
+      }),
+    });
+    assert.equal(evalClearRes.status, 200);
+    const evalClear = await evalClearRes.json();
+    assert.equal(evalClear.cleared, true);
+    assert.equal(evalClear.tariffSplit.exportTariffCents, '20000');
+    assert.equal(evalClear.tariffSplit.portFeeCents, '7500');
+    assert.equal(evalClear.offlineVerification.valid, true);
+
+    const evalT0Res = await fetch(`${srv.url}/api/customs/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        policyId: 'BARBADOS-PORT-01',
+        actionClass: 'DATA_EXPORT_COMMERCIAL',
+        trustTier: 'T0',
+        declaredValueCents: '1000000',
+        imdaSafetyScore: 95,
+      }),
+    });
+    assert.equal(evalT0Res.status, 403);
+    const evalT0 = await evalT0Res.json();
+    assert.equal(evalT0.quarantined, true);
+    assert.ok(evalT0.refusalReasons.includes('UNVERIFIED_TRUST_TIER_T0'));
+
+    // 5. POST /api/customs/verify-receipt catches 1-cent tampering offline
+    const tamperedVC = structuredClone(evalClear.receiptVC);
+    tamperedVC.credentialSubject.statutoryTariffSplit.exporterNetCents = '972501';
+    const tamperRes = await fetch(`${srv.url}/api/customs/verify-receipt`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ receiptVC: tamperedVC }),
+    });
+    assert.equal(tamperRes.status, 200);
+    const tamperCheck = await tamperRes.json();
+    assert.equal(tamperCheck.valid, false);
+
+    // 6. GET /api/customs/export-bundle verifies complete customs audit chain offline
+    const expBundleRes = await fetch(`${srv.url}/api/customs/export-bundle`);
+    assert.equal(expBundleRes.status, 200);
+    const { bundle } = await expBundleRes.json();
+    const bundleVerify = verifyCustomsAuditBundleOffline(bundle);
+    assert.equal(bundleVerify.valid, true);
+    assert.equal(bundleVerify.receiptCount, 5);
+
+    // 7. POST /api/customs/reset resets ledger cleanly
+    const resetRes = await fetch(`${srv.url}/api/customs/reset`, { method: 'POST' });
+    assert.equal(resetRes.status, 200);
+    const resetData = await resetRes.json();
+    assert.equal(resetData.ledgerSummary.totalReceipts, 0);
   } finally {
     await srv.close();
   }

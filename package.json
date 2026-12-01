@@ -9,7 +9,8 @@
   },
   "scripts": {
     "demo": "node demo/server.mjs",
-    "test": "node --test demo/test/*.test.mjs connectors/*/test/*.test.mjs",
+    "test": "node --test core/*.test.mjs demo/test/*.test.mjs connectors/*/test/*.test.mjs",
+    "test:customs": "node --test core/customs-tariff-broker.test.mjs",
     "test:demo": "node --test demo/test/*.test.mjs",
     "test:connectors": "node --test connectors/*/test/*.test.mjs"
   },
@@ -28,6 +29,7 @@
   "exports": {
     "./core/canonical": "./core/canonical.mjs",
     "./core/port-engine": "./core/port-engine.mjs",
+    "./core/customs-tariff-broker": "./core/customs-tariff-broker.mjs",
     "./connectors/accountable-agents": "./connectors/accountable-agents/index.mjs",
     "./connectors/imda-aiverify-moonshot": "./connectors/imda-aiverify-moonshot/index.mjs",
     "./connectors/trustvc-w3c": "./connectors/trustvc-w3c/index.mjs"

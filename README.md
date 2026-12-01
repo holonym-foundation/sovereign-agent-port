@@ -42,6 +42,8 @@ Open **`http://127.0.0.1:3400`** in your browser to walk a minister, procurement
 4. **Instant Kill-Switch Revocation & Verified Post-Revocation Refusal** (revokes mid-flight; proves subsequent agent attempt fails closed with `HTTP 401` and `$0.00` charge)
 5. **Independent Receipt Export & Offline Replay Verification** (exports canonical JSON bundle, verifies SHA-256 chain & Ed25519 signatures offline, and includes a live 1-character tamper detection test)
 
+Click the **AI Customs & Tariff Border (Programmable TAP Broker)** tab (or open **`http://127.0.0.1:3400/#customs`**) to demonstrate live sovereign AI import/export accountability, exact BigInt minor-unit statutory tariff & National Treasury splitting, bounded `1:K` sponsor slot limits, conditional IMDA + Customs Officer FIDO2 passkey dual-sign inspection, and fail-closed border quarantine across `BARBADOS-PORT-01` and `SINGAPORE-PORT-01` schedules.
+
 ---
 
 ## Repository Structure
@@ -49,20 +51,23 @@ Open **`http://127.0.0.1:3400`** in your browser to walk a minister, procurement
 ```text
 sovereign-agent-port/
 ├── core/
-│   ├── canonical.mjs                      # Deterministic canonical JSON, SHA-256, hash-chain, Ed25519 via node:crypto
-│   └── port-engine.mjs                    # Complete 5-stage Sovereign Agent Port engine + zero-network offline verifier
+│   ├── canonical.mjs                         # Deterministic canonical JSON, SHA-256, hash-chain, Ed25519 via node:crypto
+│   ├── port-engine.mjs                       # Complete 5-stage Sovereign Agent Port engine + zero-network offline verifier
+│   ├── customs-tariff-broker.mjs             # Programmable TAP Customs & Tariff Broker (Policy-as-Code, BigInt splits, W3C VC receipts)
+│   └── customs-tariff-broker.test.mjs        # Unit & offline verification tests for customs, tariffs, dual-sign, and quarantine
 ├── demo/
-│   ├── server.mjs                         # Zero-dependency Node 24 ESM HTTP server + institutional REST API
-│   ├── public/                            # Clean institutional web console (HTML / CSS / vanilla ESM JS)
-│   └── test/demo.test.mjs                 # Engine & live HTTP server end-to-end test suite
+│   ├── server.mjs                            # Zero-dependency Node 24 ESM HTTP server + institutional & customs REST API
+│   ├── public/                               # Clean institutional web console (Mandate Lifecycle + AI Customs & Tariff Border)
+│   └── test/demo.test.mjs                    # Engine & live HTTP server end-to-end test suite
 ├── connectors/
-│   ├── accountable-agents/                # Accountable Agents Framework (accountableagents.ai) bundle adapter + offline verifier
-│   ├── imda-aiverify-moonshot/            # Singapore IMDA AI Verify / Moonshot live benchmark connector plugin
-│   └── trustvc-w3c/                       # TrustVC (IMDA TradeTrust) / W3C VC v2.0 institutional issuer & receipt verifier
+│   ├── accountable-agents/                   # Accountable Agents Framework (accountableagents.ai) bundle adapter + offline verifier
+│   ├── imda-aiverify-moonshot/               # Singapore IMDA AI Verify / Moonshot live benchmark connector plugin
+│   └── trustvc-w3c/                          # TrustVC (IMDA TradeTrust) / W3C VC v2.0 institutional issuer & receipt verifier
 ├── deploy/
-│   └── single-tenant/                     # Isolated per-country/agency Docker Compose stack, env template & deployment runbook
+│   └── single-tenant/                        # Isolated per-country/agency Docker Compose stack, env template & deployment runbook
 └── docs/
-    └── sovereign-ai-procurement-rfp-kit.md # Executive 10-section Sovereign AI Procurement & RFP Specification Kit
+    ├── PROGRAMMABLE-CUSTOMS-AND-TARIFFS.md   # Institutional briefing: Programmable TAP Brokers for AI Customs & Automated Tariffs
+    └── sovereign-ai-procurement-rfp-kit.md   # Executive 10-section Sovereign AI Procurement & RFP Specification Kit
 ```
 
 ---
