@@ -7,6 +7,7 @@
  */
 
 import { createServer } from 'node:http';
+import { readFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +24,9 @@ import { canonicalize } from '../core/canonical.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const PUBLIC_DIR = resolve(__dirname, 'public');
+const PACKAGE_VERSION = JSON.parse(
+  readFileSync(new URL('../package.json', import.meta.url), 'utf8')
+).version;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -119,6 +123,19 @@ export function createDemoServer(options = {}) {
     const method = req.method || 'GET';
 
     try {
+      // Fast, secret-free liveness & readiness health endpoint (Cloud Run)
+      if (method === 'GET' && pathname === '/healthz') {
+        return sendJson(res, 200, {
+          ok: true,
+          service: 'sovereign-agent-port',
+          version: PACKAGE_VERSION,
+          portId: portEngine.portId,
+          jurisdiction: portEngine.jurisdiction,
+          uptimeSeconds: Math.floor(process.uptime()),
+          timestamp: new Date().toISOString(),
+        });
+      }
+
       // Health & metadata endpoint
       if (method === 'GET' && pathname === '/api/health') {
         return sendJson(res, 200, {
@@ -409,11 +426,24 @@ export function createDemoServer(options = {}) {
 }
 
 /**
- * Starts the demonstrator server and resolves with `{ server, portEngine, url, close }`.
+ * Resolves bind host and listening port for Cloud Run and local development.
+ * Defaults to `0.0.0.0` and `process.env.PORT || 3000`.
+ */
+export function resolveServerConfig(options = {}, env = process.env) {
+  const host = options.host || env.SOVEREIGN_HOST || env.HOST || '0.0.0.0';
+  const rawPort = options.port !== undefined ? options.port : (env.PORT ?? 3000);
+  const port = Number(rawPort);
+  if (!Number.isInteger(port) || port < 0 || port > 65535) {
+    throw new RangeError(`Invalid server port: ${rawPort}`);
+  }
+  return { host, port };
+}
+
+/**
+ * Starts the demonstrator server and resolves with `{ server, portEngine, host, port, url, close }`.
  */
 export async function startDemoServer(options = {}) {
-  const host = options.host || process.env.SOVEREIGN_HOST || '127.0.0.1';
-  const port = options.port !== undefined ? Number(options.port) : Number(process.env.PORT || 3400);
+  const { host, port } = resolveServerConfig(options);
   const { server, portEngine, getCustomsBroker } = createDemoServer(options);
 
   await new Promise((resolveListen, rejectListen) => {
@@ -426,12 +456,15 @@ export async function startDemoServer(options = {}) {
 
   const addr = server.address();
   const actualPort = typeof addr === 'object' && addr ? addr.port : port;
-  const url = `http://${host}:${actualPort}`;
+  const clientHost = host === '0.0.0.0' || host === '::' ? '127.0.0.1' : host;
+  const url = `http://${clientHost}:${actualPort}`;
 
   return {
     server,
     portEngine,
     getCustomsBroker,
+    host,
+    port: actualPort,
     url,
     close: () =>
       new Promise((resolveClose, rejectClose) => {
@@ -444,7 +477,10 @@ export async function startDemoServer(options = {}) {
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const instance = await startDemoServer();
-  console.log(`Sovereign Agent Port Demonstrator listening at ${instance.url}`);
+  console.log(
+    `Sovereign Agent Port Demonstrator listening on ${instance.host}:${instance.port} (${instance.url})`
+  );
+  console.log(`Health endpoint: ${instance.url}/healthz`);
   console.log(`Port Identity: ${instance.portEngine.portIssuerDid}`);
   console.log('Press Ctrl+C to stop.');
   const shutdown = async () => {
