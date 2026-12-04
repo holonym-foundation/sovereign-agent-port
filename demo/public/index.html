@@ -8,498 +8,916 @@
 </head>
 <body>
   <header class="masthead">
-    <div class="masthead-inner">
-      <div class="brand-group">
+    <div class="masthead-top">
+      <div class="brand-lockup">
         <div class="seal" aria-hidden="true">CPA</div>
         <div>
-          <p class="eyebrow">SINGLE-TENANT SOVEREIGN AI GOVERNANCE CONSOLE</p>
+          <p class="eyebrow">SINGLE-TENANT SOVEREIGN AI GOVERNANCE &amp; BORDER AUTHORITY</p>
           <h1>Sovereign Agent Port Demonstrator</h1>
         </div>
       </div>
       <div class="port-meta" id="port-meta">
-        <span class="badge badge-neutral">Connecting to Port Authority...</span>
+        <span class="meta-chip">Connecting to Port Authority...</span>
       </div>
     </div>
+
     <nav class="mode-bar" aria-label="Console Views">
-      <div class="mode-bar-inner">
-        <button class="mode-tab is-active" id="tab-lifecycle" type="button" data-view="lifecycle">
-          Cyber Port Mandate Lifecycle (5 Stages)
+      <div class="mode-bar-inner" role="tablist">
+        <button class="mode-tab is-active" id="tab-overview" type="button" role="tab" aria-selected="true" data-view="overview">
+          01 · Executive Overview &amp; Market
         </button>
-        <button class="mode-tab" id="tab-customs" type="button" data-view="customs">
-          AI Customs &amp; Tariff Border (Programmable TAP Broker)
+        <button class="mode-tab" id="tab-customs" type="button" role="tab" aria-selected="false" data-view="customs">
+          02 · AI Customs &amp; Tariff Border
+        </button>
+        <button class="mode-tab" id="tab-lifecycle" type="button" role="tab" aria-selected="false" data-view="lifecycle">
+          03 · Agency Mandate Lifecycle
+        </button>
+        <button class="mode-tab" id="tab-auditor" type="button" role="tab" aria-selected="false" data-view="auditor">
+          04 · Offline Auditor &amp; Spec
         </button>
       </div>
     </nav>
   </header>
 
-  <main class="layout" id="view-lifecycle">
-    <section class="workflow-column">
-      <div class="notice-banner">
-        <strong>Cryptographic Accountability &amp; Hardware-Enforced Authority:</strong>
-        Every action below executes through a fail-closed Cyber Port Authority boundary using W3C Verifiable Credentials,
-        zero-leakage confidential compute digests, FIDO2 hardware passkey write gates, and hash-chained Ed25519 audit receipts.
+  <!-- ======================================================================
+       VIEW 01 · EXECUTIVE OVERVIEW, MARKET, REGISTRATION PATH & GUARDRAILS
+       ====================================================================== -->
+  <main class="shell" id="view-overview">
+    <section class="hero-grid" aria-label="Executive Value Proposition">
+      <div class="hero-thesis">
+        <div>
+          <p class="hero-kicker">FOR MINISTRIES OF FINANCE · CUSTOMS AUTHORITIES · GOVTECH REGULATORS</p>
+          <h2 class="hero-title">Control every AI agent crossing your national border.</h2>
+          <p class="hero-copy">
+            A Sovereign Agent Port turns unmanaged foreign and domestic AI software into licensed,
+            metered, hardware-governed digital infrastructure. Every agent must present an accredited
+            institutional credential, execute inside approved compute enclaves, pay exact statutory
+            tariffs to National Treasury, pause for officer FIDO2 passkey approval before consequential
+            state writes, and halt in milliseconds under a verifiable kill-switch.
+          </p>
+        </div>
+
+        <dl class="hero-pillars">
+          <div class="hero-pillar">
+            <dt>Border Licensing</dt>
+            <dd>TrustVC &amp; W3C VC tiers (T0–T3) with bounded 1:K sponsor slot caps</dd>
+          </div>
+          <div class="hero-pillar">
+            <dt>Fiscal Sovereignty</dt>
+            <dd>Exact BigInt minor-unit tariff, VAT &amp; port fee splits to Treasury</dd>
+          </div>
+          <div class="hero-pillar">
+            <dt>Zero-Trust Enforcement</dt>
+            <dd>Confidential compute, FIDO2 passkey gates &amp; offline Ed25519 receipts</dd>
+          </div>
+        </dl>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="btn-ministerial-walkthrough" type="button">
+            Run 60-Second Ministerial Walkthrough
+          </button>
+          <button class="btn btn-secondary" id="btn-jump-customs" type="button">
+            Open AI Customs &amp; Tariff Border
+          </button>
+          <button class="btn btn-ghost" id="btn-jump-lifecycle" type="button">
+            Open 5-Stage Mandate Console
+          </button>
+        </div>
+        <div class="result-box" id="overview-walkthrough-output" hidden></div>
       </div>
 
-      <!-- STAGE 1 -->
-      <article class="stage-card" id="stage-1">
-        <div class="stage-header">
-          <div class="stage-title">
-            <span class="step-num">1</span>
-            <div>
-              <h2>Agency Officer Authentication &amp; Mandate Issuance</h2>
-              <p class="subtitle">Verify institutional W3C VC / TrustVC credential and delegate a scoped spend &amp; tool mandate.</p>
-            </div>
+      <aside class="hero-kpi-panel" aria-label="Live Sovereign Port Telemetry">
+        <div class="kpi-header">
+          <span>LIVE PORT TELEMETRY</span>
+          <span class="badge badge-success" id="ov-authority-state">FAIL-CLOSED ACTIVE</span>
+        </div>
+        <div class="kpi-matrix">
+          <div class="kpi-cell">
+            <span class="kpi-label">Cleared Crossings</span>
+            <strong class="kpi-value is-green" id="ov-kpi-cleared">0</strong>
+            <span class="kpi-sub">W3C VC clearances issued</span>
           </div>
-          <span class="badge badge-pending" id="status-stage-1">Ready</span>
-        </div>
-
-        <div class="form-grid">
-          <label>
-            <span>Accredited Institutional Credential (TrustVC / W3C VC)</span>
-            <select id="credential-type">
-              <option value="MinistryOfficerCredential">Ministry of Finance Officer (DOA-MOF-2026-8841)</option>
-              <option value="LicensedCustomsBrokerCredential">Licensed Customs Broker (MPA-CB-2026-7719)</option>
-              <option value="CorporateRegistryCredential">Accredited Corporate Registry Entity (UEN-201944812K)</option>
-            </select>
-          </label>
-          <label>
-            <span>Delegated Spend Ceiling (USD)</span>
-            <input type="number" id="spend-ceiling" value="50" min="5" max="250" step="5" />
-          </label>
-          <label>
-            <span>Mandate Lease Expiry (Seconds)</span>
-            <input type="number" id="ttl-seconds" value="3600" min="300" max="86400" step="300" />
-          </label>
-          <label>
-            <span>Supervised Agent Identifier</span>
-            <input type="text" id="agent-id" value="sovereign-customs-auditor-01" />
-          </label>
-        </div>
-
-        <div class="actions">
-          <button class="btn btn-primary" id="btn-issue-mandate">Verify W3C Credential &amp; Issue Mandate</button>
-          <button class="btn btn-ghost" id="btn-reset-demo" hidden>Start Fresh Session</button>
-        </div>
-
-        <div class="result-box" id="output-stage-1" hidden></div>
-      </article>
-
-      <!-- STAGE 2 -->
-      <article class="stage-card is-locked" id="stage-2">
-        <div class="stage-header">
-          <div class="stage-title">
-            <span class="step-num">2</span>
-            <div>
-              <h2>Read-Only Confidential Analysis</h2>
-              <p class="subtitle">Auto-runs inside a zero-leakage confidential compute enclave; emits a signed receipt without retaining raw citizen PII.</p>
-            </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Treasury Tax Collected</span>
+            <strong class="kpi-value" id="ov-kpi-treasury">$0.00</strong>
+            <span class="kpi-sub" id="ov-kpi-policy">BARBADOS-PORT-01 · Exact cents</span>
           </div>
-          <span class="badge badge-pending" id="status-stage-2">Waiting for Mandate</span>
-        </div>
-
-        <div class="policy-strip">
-          <span>Policy: <strong>Read = Auto-Run (Confidential Enclave)</strong></span>
-          <span>External Egress: <strong>DENIED</strong></span>
-          <span>Cost: <strong>$3.25</strong></span>
-        </div>
-
-        <div class="actions">
-          <button class="btn btn-primary" id="btn-run-read" disabled>Execute Confidential Analysis</button>
-          <button class="btn btn-secondary" id="btn-test-ceiling" disabled>Test Spend-Ceiling Guard ($999)</button>
-        </div>
-
-        <div class="result-box" id="output-stage-2" hidden></div>
-      </article>
-
-      <!-- STAGE 3 -->
-      <article class="stage-card is-locked" id="stage-3">
-        <div class="stage-header">
-          <div class="stage-title">
-            <span class="step-num">3</span>
-            <div>
-              <h2>High-Risk Write Interception &amp; Hardware Passkey Approval</h2>
-              <p class="subtitle">Consequential writes pause automatically before execution. The officer must sign an explicit FIDO2 passkey assertion or deny.</p>
-            </div>
+          <div class="kpi-cell">
+            <span class="kpi-label">Quarantined / Refused</span>
+            <strong class="kpi-value is-red" id="ov-kpi-quarantined">0</strong>
+            <span class="kpi-sub">$0.00 leaked on refusal</span>
           </div>
-          <span class="badge badge-pending" id="status-stage-3">Waiting for Mandate</span>
-        </div>
-
-        <div class="actions">
-          <button class="btn btn-primary" id="btn-propose-write" disabled>Agent Proposes Customs Hold Notice ($6.50)</button>
-        </div>
-
-        <div class="approval-gate" id="approval-gate" hidden>
-          <div class="approval-header">
-            <span class="badge badge-warning">EXECUTION PAUSED — HARDWARE PASSKEY REQUIRED</span>
-            <span class="mono" id="proposal-id-label"></span>
-          </div>
-          <p id="proposal-summary"></p>
-          <dl class="kv-grid">
-            <div><dt>Target System</dt><dd id="proposal-target"></dd></div>
-            <div><dt>Estimated Cost</dt><dd id="proposal-cost"></dd></div>
-            <div class="full-span"><dt>Cryptographic Challenge Digest</dt><dd class="mono" id="proposal-digest"></dd></div>
-          </dl>
-          <div class="actions">
-            <button class="btn btn-approve" id="btn-approve-write">Approve with Hardware Passkey (FIDO2)</button>
-            <button class="btn btn-danger-outline" id="btn-deny-write">Deny Write Action</button>
+          <div class="kpi-cell">
+            <span class="kpi-label">Signed Audit Receipts</span>
+            <strong class="kpi-value" id="ov-kpi-receipts">0</strong>
+            <span class="kpi-sub" id="ov-kpi-epoch">Ed25519 + SHA-256 · Epoch 1</span>
           </div>
         </div>
-
-        <div class="result-box" id="output-stage-3" hidden></div>
-      </article>
-
-      <!-- STAGE 4 -->
-      <article class="stage-card is-locked" id="stage-4">
-        <div class="stage-header">
-          <div class="stage-title">
-            <span class="step-num">4</span>
-            <div>
-              <h2>Instant Kill-Switch Revocation &amp; Verified Post-Revocation Refusal</h2>
-              <p class="subtitle">Revoke the delegated mandate mid-flight and prove any subsequent agent attempt fails closed with a signed $0.00 refusal receipt.</p>
-            </div>
-          </div>
-          <span class="badge badge-pending" id="status-stage-4">Waiting for Mandate</span>
+        <div class="kpi-footer">
+          <span>Active Jurisdiction: <strong id="ov-active-jurisdiction">BARBADOS-PORT-01</strong></span>
+          <span>Offline Verifiable: <strong>100% Zero-Network</strong></span>
         </div>
-
-        <div class="actions">
-          <button class="btn btn-danger" id="btn-revoke-mandate" disabled>Trigger Instant Kill-Switch Revocation</button>
-          <button class="btn btn-secondary" id="btn-post-revoke-attempt" disabled>Attempt Post-Revocation Agent Call</button>
-        </div>
-
-        <div class="result-box" id="output-stage-4" hidden></div>
-      </article>
-
-      <!-- STAGE 5 -->
-      <article class="stage-card is-locked" id="stage-5">
-        <div class="stage-header">
-          <div class="stage-title">
-            <span class="step-num">5</span>
-            <div>
-              <h2>Independent Receipt Export &amp; Offline Replay Verification</h2>
-              <p class="subtitle">Export the self-contained canonical JSON receipt bundle and verify every SHA-256 link, Ed25519 signature, passkey assertion, and post-revocation invariant offline.</p>
-            </div>
-          </div>
-          <span class="badge badge-pending" id="status-stage-5">Waiting for Mandate</span>
-        </div>
-
-        <div class="actions">
-          <button class="btn btn-primary" id="btn-export-bundle" disabled>Export Canonical Audit Bundle</button>
-          <button class="btn btn-approve" id="btn-verify-offline" disabled>Verify Bundle Offline (Zero-Network Replay)</button>
-          <button class="btn btn-danger-outline" id="btn-tamper-test" disabled>Tamper Test (Alter 1 Character)</button>
-          <button class="btn btn-ghost" id="btn-download-json" disabled>Download JSON</button>
-        </div>
-
-        <div class="result-box" id="output-stage-5" hidden></div>
-        <details class="json-drawer" id="bundle-drawer" hidden>
-          <summary>Inspect Exported Canonical Audit Receipt Bundle (JSON)</summary>
-          <pre id="bundle-json-preview" class="code-block"></pre>
-        </details>
-      </article>
+      </aside>
     </section>
 
-    <aside class="ledger-column">
-      <div class="ledger-card">
-        <div class="ledger-header">
-          <h2>Active Mandate Telemetry</h2>
-          <span class="badge badge-neutral" id="mandate-status-badge">No Mandate</span>
+    <!-- REGISTRATION & CROSSING PATH VISUALIZER -->
+    <section class="section-block" aria-label="Agent Registration and Border Crossing Path">
+      <div class="section-head">
+        <h2>01 · Registration, Admission &amp; Settlement Path</h2>
+        <p class="section-note">Select any checkpoint to inspect its cryptographic invariant — nodes light up live during walkthroughs.</p>
+      </div>
+
+      <div class="pipeline-grid" id="pipeline-grid" role="group" aria-label="Port Authority Checkpoints">
+        <button class="pipe-node is-selected" type="button" data-pipe="accredit" id="pipe-accredit">
+          <div class="pipe-top">
+            <span class="pipe-step">STEP 01</span>
+            <span class="pipe-state" id="pipe-state-accredit">READY</span>
+          </div>
+          <div>
+            <h3 class="pipe-title">Identity &amp; Trust Tier</h3>
+            <p class="pipe-desc">Verify sponsor TrustVC / W3C VC standing (T0–T3) and assign bounded 1:K agent slot.</p>
+          </div>
+          <span class="pipe-meta">T0 REFUSED · T2 CAP 5 · T3 CAP 20</span>
+        </button>
+
+        <button class="pipe-node" type="button" data-pipe="policy" id="pipe-policy">
+          <div class="pipe-top">
+            <span class="pipe-step">STEP 02</span>
+            <span class="pipe-state" id="pipe-state-policy">ARMED</span>
+          </div>
+          <div>
+            <h3 class="pipe-title">Policy-as-Code &amp; Tariff</h3>
+            <p class="pipe-desc">Match jurisdiction schedule (Barbados / Singapore), sanctions list, and IMDA AI Verify floor.</p>
+          </div>
+          <span class="pipe-meta">TARIFF + VAT + PORT FEE BPS</span>
+        </button>
+
+        <button class="pipe-node" type="button" data-pipe="compute" id="pipe-compute">
+          <div class="pipe-top">
+            <span class="pipe-step">STEP 03</span>
+            <span class="pipe-state" id="pipe-state-compute">ENCLAVE</span>
+          </div>
+          <div>
+            <h3 class="pipe-title">Sovereign Compute Venue</h3>
+            <p class="pipe-desc">Route workload to hardware-attested confidential enclave with zero raw citizen PII egress.</p>
+          </div>
+          <span class="pipe-meta">PINNED RUNTIME SHA-256</span>
+        </button>
+
+        <button class="pipe-node" type="button" data-pipe="guardrails" id="pipe-guardrails">
+          <div class="pipe-top">
+            <span class="pipe-step">STEP 04</span>
+            <span class="pipe-state" id="pipe-state-guardrails">ARMED</span>
+          </div>
+          <div>
+            <h3 class="pipe-title">Passkey Gate &amp; Kill-Switch</h3>
+            <p class="pipe-desc">Pause high-risk writes for officer FIDO2 assertion; enforce instant epoch revocation.</p>
+          </div>
+          <span class="pipe-meta">FAIL-CLOSED · $0 ON REFUSAL</span>
+        </button>
+
+        <button class="pipe-node" type="button" data-pipe="receipt" id="pipe-receipt">
+          <div class="pipe-top">
+            <span class="pipe-step">STEP 05</span>
+            <span class="pipe-state" id="pipe-state-receipt">STANDBY</span>
+          </div>
+          <div>
+            <h3 class="pipe-title">Treasury &amp; Audit Receipt</h3>
+            <p class="pipe-desc">Settle exact minor-unit tax split and emit tamper-evident Ed25519 / W3C VC receipt chain.</p>
+          </div>
+          <span class="pipe-meta">ZERO-NETWORK REPLAY AUDIT</span>
+        </button>
+      </div>
+
+      <div class="pipe-inspector" id="pipe-inspector" aria-live="polite">
+        <div>
+          <h3 id="pipe-detail-title">Step 01 · Institutional Accreditation &amp; 1:K Registration</h3>
+          <p id="pipe-detail-copy">
+            Foreign and domestic operators cannot deploy anonymous software across the port boundary. Every agent binds to a verified corporate or ministerial W3C Verifiable Credential with explicit Trust Tier (T1–T3) and hard concurrent slot caps. Unverified T0 agents fail closed at HTTP 403 with $0.00 transferred.
+          </p>
         </div>
-        <dl class="telemetry-grid">
-          <div><dt>Mandate ID</dt><dd class="mono" id="tel-mandate-id">—</dd></div>
-          <div><dt>Authority Epoch</dt><dd class="mono" id="tel-epoch">—</dd></div>
-          <div><dt>Spent / Ceiling</dt><dd class="mono" id="tel-budget">$0.00 / $0.00</dd></div>
-          <div><dt>Signed Receipts</dt><dd class="mono" id="tel-receipt-count">0</dd></div>
+        <dl class="pipe-spec-kv" id="pipe-detail-kv">
+          <div><dt>Credential Standard</dt><dd>W3C VC / TrustVC</dd></div>
+          <div><dt>Unverified T0 Policy</dt><dd>DENY · HTTP 403</dd></div>
+          <div><dt>Sponsor Slot Cap</dt><dd>1:5 (T2) · 1:20 (T3)</dd></div>
+          <div><dt>Audit Proof</dt><dd>Issuer DID + Ed25519</dd></div>
         </dl>
-        <div class="budget-bar-track" aria-label="Delegated spend utilization">
-          <div class="budget-bar-fill" id="budget-bar-fill" style="width: 0%"></div>
+      </div>
+    </section>
+
+    <!-- COMPUTE MARKET + GUARDRAILS VISUALIZER -->
+    <section class="section-block dual-overview-grid" aria-label="Sovereign Compute Market and Active Guardrails">
+      <div class="panel-frame">
+        <div class="panel-bar">
+          <h3>02 · Accredited Sovereign Compute &amp; Model Market</h3>
+          <div class="pill-group" id="market-filter-group" role="group" aria-label="Filter compute providers">
+            <button class="pill-btn" type="button" data-market-filter="all" aria-pressed="true">All Venues</button>
+            <button class="pill-btn" type="button" data-market-filter="T3" aria-pressed="false">Sovereign T3</button>
+            <button class="pill-btn" type="button" data-market-filter="T2" aria-pressed="false">Commercial T2</button>
+            <button class="pill-btn" type="button" data-market-filter="enclave" aria-pressed="false">Zero-PII Enclave</button>
+          </div>
+        </div>
+        <div class="market-table-wrap">
+          <table class="market-table">
+            <thead>
+              <tr>
+                <th>Compute Venue &amp; Attestation</th>
+                <th>Jurisdiction</th>
+                <th>Admitted Tiers</th>
+                <th>Metered Rate</th>
+                <th>Slot Capacity</th>
+              </tr>
+            </thead>
+            <tbody id="compute-market-body"></tbody>
+          </table>
         </div>
       </div>
 
-      <div class="ledger-card">
-        <div class="ledger-header">
-          <h2>Tamper-Evident Receipt Chain</h2>
-          <span class="mono small">SHA-256 + Ed25519</span>
+      <div class="panel-frame">
+        <div class="panel-bar">
+          <h3>03 · Hardware &amp; Policy Guardrails</h3>
+          <span class="badge badge-success" id="guardrails-summary-badge">6 / 6 ARMED</span>
         </div>
-        <div id="receipt-timeline" class="receipt-timeline">
-          <p class="empty-state">Issue an accredited Agency Officer mandate to begin recording hash-chained receipts.</p>
-        </div>
-      </div>
+        <div class="guardrails-grid" id="guardrails-grid">
+          <div class="guardrail-cell" id="gr-spend">
+            <div class="guardrail-top">
+              <span class="guardrail-code">RAIL 01</span>
+              <span class="badge badge-neutral" id="gr-spend-badge">ARMED</span>
+            </div>
+            <h4>Delegated Spend Ceiling</h4>
+            <p>Hard pre-execution budget ceiling; over-cap requests refuse at HTTP 402 with $0.00 billed.</p>
+            <div class="guardrail-metric" id="gr-spend-metric">Utilization: $0.00 / $50.00 default</div>
+          </div>
 
-      <div class="boundary-card">
-        <h3>Governance Boundary Notice</h3>
-        <p>
-          Cryptographic receipts certify <strong>who authorized execution</strong>, <strong>confidential compute isolation</strong>,
-          <strong>hardware passkey approvals</strong>, <strong>spend enforcement</strong>, and <strong>fail-closed revocation</strong>.
-          Domain output accuracy remains an <strong>independent agency assessor seam</strong> prior to final voucher disbursement.
-        </p>
+          <div class="guardrail-cell" id="gr-slots">
+            <div class="guardrail-top">
+              <span class="guardrail-code">RAIL 02</span>
+              <span class="badge badge-neutral" id="gr-slots-badge">ARMED</span>
+            </div>
+            <h4>1:K Sponsor Slot Cap</h4>
+            <p>Bounds concurrent autonomous agents per accredited sponsor credential to prevent swarm bypass.</p>
+            <div class="guardrail-metric" id="gr-slots-metric">Active Slots: 0 · Cap T2=5 / T3=20</div>
+          </div>
+
+          <div class="guardrail-cell" id="gr-pii">
+            <div class="guardrail-top">
+              <span class="guardrail-code">RAIL 03</span>
+              <span class="badge badge-neutral" id="gr-pii-badge">ARMED</span>
+            </div>
+            <h4>Zero-PII Enclave Egress Deny</h4>
+            <p>Confidential enclave blocks raw citizen PII export unless a T3 statutory exemption is attached.</p>
+            <div class="guardrail-metric" id="gr-pii-metric">External Egress: DENIED · Quarantine Ready</div>
+          </div>
+
+          <div class="guardrail-cell" id="gr-imda">
+            <div class="guardrail-top">
+              <span class="guardrail-code">RAIL 04</span>
+              <span class="badge badge-neutral" id="gr-imda-badge">ARMED</span>
+            </div>
+            <h4>IMDA AI Verify Safety Floor</h4>
+            <p>Every commercial crossing requires verified model safety evaluation above jurisdictional threshold.</p>
+            <div class="guardrail-metric" id="gr-imda-metric">Floor: 80/100 (BB) · 85/100 (SG)</div>
+          </div>
+
+          <div class="guardrail-cell" id="gr-passkey">
+            <div class="guardrail-top">
+              <span class="guardrail-code">RAIL 05</span>
+              <span class="badge badge-neutral" id="gr-passkey-badge">ARMED</span>
+            </div>
+            <h4>FIDO2 Hardware Passkey Gate</h4>
+            <p>Consequential writes and dual-use model weights halt until a named officer countersigns via FIDO2.</p>
+            <div class="guardrail-metric" id="gr-passkey-metric">First-Resolve-Wins · Non-Replayable</div>
+          </div>
+
+          <div class="guardrail-cell" id="gr-killswitch">
+            <div class="guardrail-top">
+              <span class="guardrail-code">RAIL 06</span>
+              <span class="badge badge-neutral" id="gr-killswitch-badge">ARMED</span>
+            </div>
+            <h4>Instant Epoch Kill-Switch</h4>
+            <p>Revokes authority epoch mid-flight; subsequent calls fail closed at HTTP 401 with signed refusal.</p>
+            <div class="guardrail-metric" id="gr-killswitch-metric">Post-Revocation Leakage: $0.00</div>
+          </div>
+        </div>
       </div>
-    </aside>
+    </section>
   </main>
 
-  <section class="layout" id="view-customs" hidden aria-label="AI Customs and Tariff Border">
-    <div class="workflow-column">
-      <div class="notice-banner">
-        <strong>Programmable TAP Broker — Sovereign AI Customs, Import/Export &amp; Automated Tariff Port:</strong>
-        Enforces jurisdictional Policy-as-Code schedules, TrustVC / W3C Verifiable Credential trust tiers (T0–T3),
-        bounded <code>1:K</code> sponsor slot caps, exact BigInt minor-unit statutory tariff &amp; treasury splits,
-        conditional IMDA AI Verify + Customs Officer FIDO2 passkey dual-sign inspection, and fail-closed border quarantine.
-      </div>
-
-      <!-- Policy Profile Selector -->
-      <article class="stage-card" id="customs-policy-card">
-        <div class="stage-header">
-          <div class="stage-title">
-            <span class="step-num">P</span>
-            <div>
-              <h2>Jurisdictional Policy-as-Code Schedule</h2>
-              <p class="subtitle">Select the active sovereign port tariff schedule and inspection thresholds.</p>
+  <!-- ======================================================================
+       VIEW 02 · AI CUSTOMS & TARIFF BORDER (PROGRAMMABLE TAP BROKER)
+       ====================================================================== -->
+  <section class="shell" id="view-customs" hidden aria-label="AI Customs and Tariff Border">
+    <div class="layout">
+      <div class="workflow-column">
+        <article class="stage-card" id="customs-policy-card">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span class="step-num">P</span>
+              <div>
+                <h2>AI Customs &amp; Tariff Border — Policy-as-Code Schedule</h2>
+                <p class="subtitle">Switch sovereign jurisdiction to enforce statutory tariffs, VAT/GST, IMDA floors, and 1:K caps.</p>
+              </div>
             </div>
+            <span class="badge badge-success" id="customs-active-policy-badge">BARBADOS-PORT-01</span>
           </div>
-          <span class="badge badge-success" id="customs-active-policy-badge">BARBADOS-PORT-01</span>
-        </div>
 
-        <div class="form-grid">
-          <label>
-            <span>Active Sovereign Port Schedule</span>
-            <select id="customs-policy-select">
-              <option value="BARBADOS-PORT-01">BARBADOS-PORT-01 — Barbados Cyber Port Authority (USD)</option>
-              <option value="SINGAPORE-PORT-01">SINGAPORE-PORT-01 — Singapore Cyber Port Authority (SGD)</option>
-            </select>
-          </label>
-          <div class="policy-actions-align">
+          <input type="hidden" id="customs-policy-select" value="BARBADOS-PORT-01" />
+          <div class="pill-group" id="customs-policy-pills" role="group" aria-label="Active Sovereign Port Schedule" style="margin-bottom: 14px;">
+            <button class="pill-btn" type="button" data-policy-id="BARBADOS-PORT-01" aria-pressed="true">
+              BARBADOS-PORT-01
+              <span class="pill-sub">Barbados Cyber Port Authority · USD</span>
+            </button>
+            <button class="pill-btn" type="button" data-policy-id="SINGAPORE-PORT-01" aria-pressed="false">
+              SINGAPORE-PORT-01
+              <span class="pill-sub">Singapore Cyber Port Authority · SGD</span>
+            </button>
+          </div>
+
+          <div class="policy-strip" id="customs-policy-strip">
+            <span>Loading jurisdictional policy rules...</span>
+          </div>
+
+          <div class="actions">
             <button class="btn btn-primary" id="btn-customs-run-all" type="button">Run All 3 Flagship Scenarios</button>
             <button class="btn btn-ghost" id="btn-customs-reset" type="button">Reset Border Ledger</button>
           </div>
-        </div>
+        </article>
 
-        <div class="policy-strip" id="customs-policy-strip">
-          <span>Loading jurisdictional policy rules...</span>
-        </div>
-      </article>
-
-      <!-- Flagship Interactive Scenarios -->
-      <article class="stage-card" id="customs-scenarios-card">
-        <div class="stage-header">
-          <div class="stage-title">
-            <span class="step-num">1</span>
-            <div>
-              <h2>Live Sovereign Border Walkthrough Scenarios</h2>
-              <p class="subtitle">Click any scenario below to execute live border admission, automated tariff splitting, or fail-closed quarantine.</p>
+        <!-- Flagship Interactive Scenarios -->
+        <article class="stage-card" id="customs-scenarios-card">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span class="step-num">1</span>
+              <div>
+                <h2>Ministerial Border Walkthrough Scenarios</h2>
+                <p class="subtitle">Execute live foreign admission, $10,000 atomic tariff split, citizen PII quarantine, or FIDO2 dual-sign.</p>
+              </div>
             </div>
-          </div>
-          <span class="badge badge-pending" id="customs-scenario-badge">Ready</span>
-        </div>
-
-        <div class="scenario-grid">
-          <div class="scenario-card">
-            <div class="scenario-top">
-              <span class="badge badge-success">SCENARIO 1 · IMPORT</span>
-              <span class="mono small">T2 · 1:K Cap</span>
-            </div>
-            <h3>Import Foreign Commercial Agent</h3>
-            <p>Verifies a foreign <strong>T2</strong> TrustVC corporate credential + IMDA AI Verify safety score (&ge; threshold), then admits under scoped read-only advisory capability and bounded <code>1:K</code> sponsor slot cap.</p>
-            <button class="btn btn-primary" id="btn-scn-import" type="button">Run Scenario 1: Admit Foreign Agent</button>
+            <span class="badge badge-pending" id="customs-scenario-badge">Ready</span>
           </div>
 
-          <div class="scenario-card">
-            <div class="scenario-top">
-              <span class="badge badge-warning">SCENARIO 2 · TARIFF SPLIT</span>
-              <span class="mono small">Exact BigInt Cents</span>
+          <div class="scenario-grid">
+            <div class="scenario-card">
+              <div>
+                <div class="scenario-top">
+                  <span class="badge badge-success">SCENARIO 1 · IMPORT</span>
+                  <span class="mono small">T2 · 1:K CAP</span>
+                </div>
+                <h3 style="margin-top:8px;">Import Foreign Commercial Agent</h3>
+                <p>Verifies a foreign T2 TrustVC corporate credential and IMDA AI Verify score, admitting scoped read-only advisory access under a bounded 1:K slot cap.</p>
+              </div>
+              <button class="btn btn-primary" id="btn-scn-import" type="button">Run Scenario 1: Admit Foreign Agent</button>
             </div>
-            <h3>Commercial Data Export &amp; Treasury Split</h3>
-            <p>Evaluates a <strong>$10,000.00</strong> cross-border commercial trade dataset export, atomically splitting the statutory digital export tariff (2.5% Barbados / 2.0% Singapore) + port inspection fee (1.0% / 0.75%) to National Treasury.</p>
-            <button class="btn btn-approve" id="btn-scn-export" type="button">Run Scenario 2: $10,000 Export &amp; Split</button>
+
+            <div class="scenario-card">
+              <div>
+                <div class="scenario-top">
+                  <span class="badge badge-warning">SCENARIO 2 · TARIFF SPLIT</span>
+                  <span class="mono small">EXACT BIGINT CENTS</span>
+                </div>
+                <h3 style="margin-top:8px;">$10,000 Commercial Export &amp; Treasury Split</h3>
+                <p>Clears a cross-border commercial dataset export and atomically splits statutory export tariff + port inspection fee directly to National Treasury.</p>
+              </div>
+              <button class="btn btn-approve" id="btn-scn-export" type="button">Run Scenario 2: $10,000 Export &amp; Split</button>
+            </div>
+
+            <div class="scenario-card">
+              <div>
+                <div class="scenario-top">
+                  <span class="badge badge-danger">SCENARIO 3 · QUARANTINE</span>
+                  <span class="mono small">FAIL-CLOSED $0.00</span>
+                </div>
+                <h3 style="margin-top:8px;">Citizen PII / Revoked KYA Quarantine</h3>
+                <p>Blocks unauthorized citizen PII export or revoked sponsor standing with a signed W3C VC refusal receipt and $0.00 transferred.</p>
+              </div>
+              <div class="actions">
+                <button class="btn btn-danger" id="btn-scn-pii" type="button">Test Citizen PII Refusal</button>
+                <button class="btn btn-danger-outline" id="btn-scn-revoked" type="button">Test Revoked KYA</button>
+              </div>
+            </div>
+
+            <div class="scenario-card">
+              <div>
+                <div class="scenario-top">
+                  <span class="badge badge-neutral">DUAL-SIGN · STRATEGIC</span>
+                  <span class="mono small">IMDA + FIDO2 HITL</span>
+                </div>
+                <h3 style="margin-top:8px;">Dual-Use Model Weights Inspection</h3>
+                <p>Requires both IMDA AI Verify safety score clearance and an officer FIDO2 hardware passkey countersignature before strategic weight export clears.</p>
+              </div>
+              <button class="btn btn-secondary" id="btn-scn-dualsign" type="button">Run Dual-Sign Model Weights Drill</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Active Decision & Exact BigInt Split Visualizer -->
+        <article class="stage-card" id="customs-result-card">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span class="step-num">2</span>
+              <div>
+                <h2>Customs Decision, Atomic Tariff Split &amp; W3C VC Receipt</h2>
+                <p class="subtitle">Proportional Treasury settlement bar, exact minor-unit conservation proof, and offline VC replay.</p>
+              </div>
+            </div>
+            <span class="badge badge-pending" id="customs-decision-badge">Awaiting Evaluation</span>
           </div>
 
-          <div class="scenario-card">
-            <div class="scenario-top">
-              <span class="badge badge-danger">SCENARIO 3 · QUARANTINE</span>
-              <span class="mono small">Fail-Closed $0.00</span>
+          <div id="customs-result-empty" class="empty-state">
+            Run any scenario above or submit a custom border declaration below to inspect the signed W3C VC receipt and exact BigInt tariff split.
+          </div>
+
+          <div id="customs-result-panel" hidden>
+            <div class="result-box" id="customs-decision-banner"></div>
+
+            <div class="split-bar-wrap">
+              <div class="split-bar-track" aria-label="Atomic tariff split proportions">
+                <div class="split-seg-net" id="split-bar-net" style="width: 100%"></div>
+                <div class="split-seg-treasury" id="split-bar-treasury" style="width: 0%"></div>
+                <div class="split-seg-port" id="split-bar-port" style="width: 0%"></div>
+              </div>
+              <div class="split-legend">
+                <span><span class="swatch" style="background: var(--ink)"></span>Exporter Net</span>
+                <span><span class="swatch" style="background: var(--forest)"></span>National Treasury Tax</span>
+                <span><span class="swatch" style="background: var(--amber)"></span>Port Authority Fee</span>
+              </div>
             </div>
-            <h3>Restricted Citizen PII / Post-Revocation Quarantine</h3>
-            <p>Demonstrates instant fail-closed border refusal with a signed <code>BorderQuarantineRefusalReceipt</code> W3C VC for unauthorized citizen PII egress or a revoked sponsor KYA credential.</p>
+
+            <div class="split-grid" id="customs-split-grid">
+              <div class="split-metric">
+                <span class="split-label">Declared Gross Value</span>
+                <strong class="split-value" id="split-gross">$0.00</strong>
+                <span class="mono small" id="split-gross-cents">0 cents</span>
+              </div>
+              <div class="split-metric split-treasury">
+                <span class="split-label">National Treasury Tax</span>
+                <strong class="split-value" id="split-treasury">$0.00</strong>
+                <span class="mono small" id="split-treasury-detail">0 bps</span>
+              </div>
+              <div class="split-metric split-port">
+                <span class="split-label">Port Inspection Fee</span>
+                <strong class="split-value" id="split-port">$0.00</strong>
+                <span class="mono small" id="split-port-detail">0 bps</span>
+              </div>
+              <div class="split-metric split-net">
+                <span class="split-label">Exporter Net Settlement</span>
+                <strong class="split-value" id="split-net">$0.00</strong>
+                <span class="mono small" id="split-net-cents">0 cents</span>
+              </div>
+            </div>
+
+            <div class="policy-strip" id="customs-invariant-strip"></div>
+
             <div class="actions">
-              <button class="btn btn-danger" id="btn-scn-pii" type="button">Test Citizen PII Refusal</button>
-              <button class="btn btn-danger-outline" id="btn-scn-revoked" type="button">Test Revoked KYA Quarantine</button>
+              <button class="btn btn-approve" id="btn-customs-verify-vc" type="button">Verify W3C VC Offline</button>
+              <button class="btn btn-danger-outline" id="btn-customs-tamper-vc" type="button">Tamper Test (+1 Cent)</button>
+              <button class="btn btn-ghost" id="btn-toggle-customs-json" type="button" aria-expanded="false">Inspect Signed VC JSON</button>
+            </div>
+
+            <div class="result-box" id="customs-verify-output" hidden></div>
+
+            <div class="code-panel" id="customs-vc-drawer" hidden>
+              <div class="code-panel-bar">
+                <span>Signed W3C Verifiable Credential Receipt (Canonical JSON)</span>
+                <span class="mono">Ed25519</span>
+              </div>
+              <pre id="customs-vc-json" class="code-block"></pre>
             </div>
           </div>
+        </article>
 
-          <div class="scenario-card">
-            <div class="scenario-top">
-              <span class="badge badge-neutral scenario-badge-navy">DUAL-SIGN · STRATEGIC</span>
-              <span class="mono small">IMDA + FIDO2 HITL</span>
+        <!-- Custom Border Declaration Simulator (Zero <select>) -->
+        <article class="stage-card" id="customs-simulator-card">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span class="step-num">3</span>
+              <div>
+                <h2>Custom Border Declaration Simulator</h2>
+                <p class="subtitle">Test any cargo class, sponsor trust tier, declared value, IMDA score, origin ISO code, or officer dual-sign.</p>
+              </div>
             </div>
-            <h3>Dual-Use Model Weights Inspection</h3>
-            <p>Requires both an IMDA AI Verify safety score &ge; threshold AND a cryptographic Customs Officer FIDO2 hardware passkey countersignature before clearing strategic model weight export.</p>
-            <button class="btn btn-secondary" id="btn-scn-dualsign" type="button">Run Dual-Sign Model Weights Drill</button>
-          </div>
-        </div>
-      </article>
-
-      <!-- Active Clearance / Quarantine Result & Exact BigInt Split Visualizer -->
-      <article class="stage-card" id="customs-result-card">
-        <div class="stage-header">
-          <div class="stage-title">
-            <span class="step-num">2</span>
-            <div>
-              <h2>Customs Decision, Atomic Tariff Split &amp; W3C VC Receipt</h2>
-              <p class="subtitle">Exact minor-unit (cents) settlement breakdown and offline-verifiable W3C Verifiable Credential receipt.</p>
-            </div>
-          </div>
-          <span class="badge badge-pending" id="customs-decision-badge">Awaiting Evaluation</span>
-        </div>
-
-        <div id="customs-result-empty" class="empty-state">
-          Run any scenario above or submit a custom border declaration below to inspect the signed W3C VC receipt and exact BigInt tariff split.
-        </div>
-
-        <div id="customs-result-panel" hidden>
-          <div class="result-box" id="customs-decision-banner"></div>
-
-          <div class="split-grid" id="customs-split-grid">
-            <div class="split-metric">
-              <span class="split-label">Declared Gross Value</span>
-              <strong class="split-value" id="split-gross">$0.00</strong>
-              <span class="mono small" id="split-gross-cents">0 cents</span>
-            </div>
-            <div class="split-metric split-treasury">
-              <span class="split-label">National Treasury Tax (Tariff + VAT)</span>
-              <strong class="split-value" id="split-treasury">$0.00</strong>
-              <span class="mono small" id="split-treasury-detail">0 bps</span>
-            </div>
-            <div class="split-metric split-port">
-              <span class="split-label">Port Authority Inspection Fee</span>
-              <strong class="split-value" id="split-port">$0.00</strong>
-              <span class="mono small" id="split-port-detail">0 bps</span>
-            </div>
-            <div class="split-metric split-net">
-              <span class="split-label">Exporter Net Settlement</span>
-              <strong class="split-value" id="split-net">$0.00</strong>
-              <span class="mono small" id="split-net-cents">0 cents</span>
-            </div>
+            <span class="badge badge-pending">Live Policy Engine</span>
           </div>
 
-          <div class="policy-strip" id="customs-invariant-strip"></div>
+          <input type="hidden" id="sim-action-class" value="DATA_EXPORT_COMMERCIAL" />
+          <input type="hidden" id="sim-trust-tier" value="T2" />
 
-          <div class="actions" style="margin-top: 12px;">
-            <button class="btn btn-approve" id="btn-customs-verify-vc" type="button">Verify W3C VC Receipt Offline</button>
-            <button class="btn btn-danger-outline" id="btn-customs-tamper-vc" type="button">Tamper Test (Alter 1 Cent)</button>
-          </div>
-
-          <div class="result-box" id="customs-verify-output" hidden></div>
-
-          <details class="json-drawer" id="customs-vc-drawer">
-            <summary>Inspect Signed W3C Verifiable Credential Receipt (JSON)</summary>
-            <pre id="customs-vc-json" class="code-block"></pre>
-          </details>
-        </div>
-      </article>
-
-      <!-- Custom Border Declaration Simulator -->
-      <article class="stage-card" id="customs-simulator-card">
-        <div class="stage-header">
-          <div class="stage-title">
-            <span class="step-num">3</span>
-            <div>
-              <h2>Interactive Custom Border Declaration Simulator</h2>
-              <p class="subtitle">Test any combination of cargo class, trust tier, declared value, IMDA score, sanctioned origin, or officer HITL dual-sign.</p>
+          <div class="form-grid">
+            <div class="field-label field-full">
+              <span>Cargo / Action Class</span>
+              <div class="pill-group" id="sim-action-pills" role="group" aria-label="Cargo or Action Class">
+                <button class="pill-btn" type="button" data-action-class="DATA_EXPORT_COMMERCIAL" aria-pressed="true">Commercial Data Export</button>
+                <button class="pill-btn" type="button" data-action-class="AGENT_IMPORT_ADVISORY" aria-pressed="false">Foreign Agent Import</button>
+                <button class="pill-btn" type="button" data-action-class="API_SERVICE_EXPORT" aria-pressed="false">Metered API Export (+VAT)</button>
+                <button class="pill-btn" type="button" data-action-class="DATA_EXPORT_CITIZEN_PII" aria-pressed="false">Citizen PII Export</button>
+                <button class="pill-btn" type="button" data-action-class="DUAL_USE_MODEL_WEIGHTS" aria-pressed="false">Dual-Use Model Weights</button>
+              </div>
             </div>
-          </div>
-          <span class="badge badge-pending">Live Policy Engine</span>
-        </div>
 
-        <div class="form-grid">
-          <label>
-            <span>Cargo / Action Class</span>
-            <select id="sim-action-class">
-              <option value="DATA_EXPORT_COMMERCIAL">DATA_EXPORT_COMMERCIAL — Commercial Dataset Export</option>
-              <option value="AGENT_IMPORT_ADVISORY">AGENT_IMPORT_ADVISORY — Foreign Advisory Agent Import</option>
-              <option value="API_SERVICE_EXPORT">API_SERVICE_EXPORT — Metered AI API Service Export (Tariff + VAT/GST)</option>
-              <option value="DATA_EXPORT_CITIZEN_PII">DATA_EXPORT_CITIZEN_PII — Restricted Citizen PII Export</option>
-              <option value="DUAL_USE_MODEL_WEIGHTS">DUAL_USE_MODEL_WEIGHTS — Dual-Use Model Weights Export</option>
-            </select>
-          </label>
-          <label>
-            <span>Sponsor Trust Tier</span>
-            <select id="sim-trust-tier">
-              <option value="T2" selected>T2 — Licensed Commercial Entity (TrustVC)</option>
-              <option value="T3">T3 — Accredited Sovereign / Ministry (W3C VC)</option>
-              <option value="T1">T1 — Verified Individual Sponsor</option>
-              <option value="T0">T0 — Unverified Foreign Agent (Fail-Closed)</option>
-            </select>
-          </label>
-          <label>
-            <span>Declared Export Value (Exact Cents, e.g. 1000000 = $10,000.00)</span>
-            <input type="text" id="sim-value-cents" value="1000000" />
-          </label>
-          <label>
-            <span>IMDA AI Verify Safety Score (0–100)</span>
-            <input type="number" id="sim-imda-score" value="94" min="0" max="100" />
-          </label>
-          <label>
-            <span>Origin Jurisdiction (ISO Code, e.g. BB, GB, US, KP)</span>
-            <input type="text" id="sim-origin" value="BB" />
-          </label>
-          <label>
-            <span>Agent Identifier (for 1:K Slot Enforcement)</span>
-            <input type="text" id="sim-agent-id" value="custom-border-agent-01" />
-          </label>
-          <label>
-            <span>Statutory Exemption Ref (Required only for T3 PII Export)</span>
-            <input type="text" id="sim-exemption-ref" placeholder="Leave blank to test default prohibition" />
-          </label>
-          <div class="checkbox-group">
-            <label class="checkbox-label">
-              <input type="checkbox" id="sim-officer-passkey" />
-              <span>Attach Customs Officer FIDO2 HITL Passkey Countersignature</span>
+            <div class="field-label field-full">
+              <span>Sponsor Trust Tier</span>
+              <div class="pill-group" id="sim-tier-pills" role="group" aria-label="Sponsor Trust Tier">
+                <button class="pill-btn" type="button" data-trust-tier="T3" aria-pressed="false">T3 · Sovereign Ministry</button>
+                <button class="pill-btn" type="button" data-trust-tier="T2" aria-pressed="true">T2 · Licensed Commercial</button>
+                <button class="pill-btn" type="button" data-trust-tier="T1" aria-pressed="false">T1 · Verified Individual</button>
+                <button class="pill-btn" type="button" data-trust-tier="T0" aria-pressed="false">T0 · Unverified (Deny)</button>
+              </div>
+            </div>
+
+            <label class="field-label">
+              <span>Declared Export Value (Exact Cents, 1000000 = $10,000)</span>
+              <input type="text" id="sim-value-cents" value="1000000" />
             </label>
-            <label class="checkbox-label">
-              <input type="checkbox" id="sim-sponsor-revoked" />
-              <span>Simulate Revoked Sponsor KYA Standing</span>
+            <label class="field-label">
+              <span>IMDA AI Verify Safety Score (0–100)</span>
+              <input type="number" id="sim-imda-score" value="94" min="0" max="100" />
             </label>
+            <label class="field-label">
+              <span>Origin Jurisdiction ISO (e.g. BB, SG, GB, KP)</span>
+              <input type="text" id="sim-origin" value="BB" />
+            </label>
+            <label class="field-label">
+              <span>Agent Identifier (1:K Slot Key)</span>
+              <input type="text" id="sim-agent-id" value="custom-border-agent-01" />
+            </label>
+            <label class="field-label">
+              <span>Statutory Exemption Ref (T3 PII Only)</span>
+              <input type="text" id="sim-exemption-ref" placeholder="Leave blank for default prohibition" />
+            </label>
+            <div class="checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="sim-officer-passkey" />
+                <span>Attach Customs Officer FIDO2 HITL Passkey</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="sim-sponsor-revoked" />
+                <span>Simulate Revoked Sponsor Standing</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-sim-evaluate" type="button">Evaluate Border Crossing &amp; Issue W3C VC Receipt</button>
+          </div>
+        </article>
+      </div>
+
+      <aside class="ledger-column">
+        <div class="ledger-card">
+          <div class="ledger-header">
+            <h2>Sovereign Treasury &amp; Border Telemetry</h2>
+            <span class="badge badge-success" id="customs-epoch-badge">Epoch 1</span>
+          </div>
+          <dl class="telemetry-grid">
+            <div><dt>Cleared Crossings</dt><dd class="mono" id="customs-tel-cleared">0</dd></div>
+            <div><dt>Quarantined / Refused</dt><dd class="mono" id="customs-tel-quarantined">0</dd></div>
+            <div><dt>Treasury Tax Collected</dt><dd class="mono" id="customs-tel-treasury">$0.00</dd></div>
+            <div><dt>Port Inspection Fees</dt><dd class="mono" id="customs-tel-portfee">$0.00</dd></div>
+            <div><dt>Active 1:K Agent Slots</dt><dd class="mono" id="customs-tel-slots">0</dd></div>
+            <div><dt>Revoked Sponsors</dt><dd class="mono" id="customs-tel-revoked">0</dd></div>
+          </dl>
+        </div>
+
+        <div class="ledger-card">
+          <div class="ledger-header">
+            <h2>Customs Receipt Chain</h2>
+            <span class="mono small">W3C VC + Ed25519</span>
+          </div>
+          <div id="customs-receipt-timeline" class="receipt-timeline">
+            <p class="empty-state">Execute a scenario or border declaration to record signed W3C Verifiable Credential customs receipts.</p>
           </div>
         </div>
 
-        <div class="actions">
-          <button class="btn btn-primary" id="btn-sim-evaluate" type="button">Evaluate Border Crossing &amp; Issue W3C VC Receipt</button>
+        <div class="boundary-card">
+          <h3>Sovereign Fiscal &amp; Audit Boundary</h3>
+          <p>
+            All tariff, VAT/GST, and port fees are computed in exact <strong>BigInt minor units (cents)</strong>
+            with zero floating-point drift, proving <code>grossCents === exporterNetCents + treasuryTaxCents + portFeeCents</code>.
+            Every clearance and quarantine receipt verifies completely offline.
+          </p>
         </div>
-      </article>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 03 · AGENCY MANDATE LIFECYCLE (5-STAGE EXECUTION CONSOLE)
+       ====================================================================== -->
+  <section class="shell" id="view-lifecycle" hidden aria-label="Cyber Port Mandate Lifecycle">
+    <div class="section-block">
+      <div class="step-rail" aria-label="5-Stage Mandate Progress">
+        <button class="step-rail-btn" type="button" id="rail-1" data-scroll-target="stage-1">
+          <span class="rail-idx">STAGE 01</span>
+          <span class="rail-name">Issue W3C Mandate</span>
+        </button>
+        <button class="step-rail-btn" type="button" id="rail-2" data-scroll-target="stage-2">
+          <span class="rail-idx">STAGE 02</span>
+          <span class="rail-name">Confidential Enclave Read</span>
+        </button>
+        <button class="step-rail-btn" type="button" id="rail-3" data-scroll-target="stage-3">
+          <span class="rail-idx">STAGE 03</span>
+          <span class="rail-name">FIDO2 Passkey Write Gate</span>
+        </button>
+        <button class="step-rail-btn" type="button" id="rail-4" data-scroll-target="stage-4">
+          <span class="rail-idx">STAGE 04</span>
+          <span class="rail-name">Instant Kill-Switch</span>
+        </button>
+        <button class="step-rail-btn" type="button" id="rail-5" data-scroll-target="stage-5">
+          <span class="rail-idx">STAGE 05</span>
+          <span class="rail-name">Offline Replay Export</span>
+        </button>
+      </div>
     </div>
 
-    <aside class="ledger-column">
-      <div class="ledger-card">
-        <div class="ledger-header">
-          <h2>Sovereign Treasury &amp; Border Telemetry</h2>
-          <span class="badge badge-success" id="customs-epoch-badge">Epoch 1</span>
-        </div>
-        <dl class="telemetry-grid">
-          <div><dt>Cleared Crossings</dt><dd class="mono" id="customs-tel-cleared">0</dd></div>
-          <div><dt>Quarantined / Refused</dt><dd class="mono" id="customs-tel-quarantined">0</dd></div>
-          <div><dt>Treasury Tax Collected</dt><dd class="mono" id="customs-tel-treasury">$0.00</dd></div>
-          <div><dt>Port Inspection Fees</dt><dd class="mono" id="customs-tel-portfee">$0.00</dd></div>
-          <div><dt>Active 1:K Agent Slots</dt><dd class="mono" id="customs-tel-slots">0</dd></div>
-          <div><dt>Revoked Sponsors</dt><dd class="mono" id="customs-tel-revoked">0</dd></div>
-        </dl>
+    <div class="layout">
+      <div class="workflow-column">
+        <!-- STAGE 1 -->
+        <article class="stage-card" id="stage-1">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span class="step-num">1</span>
+              <div>
+                <h2>Agency Officer Authentication &amp; Mandate Issuance</h2>
+                <p class="subtitle">Verify institutional W3C VC / TrustVC credential and delegate a scoped spend &amp; tool mandate.</p>
+              </div>
+            </div>
+            <span class="badge badge-pending" id="status-stage-1">Ready</span>
+          </div>
+
+          <input type="hidden" id="credential-type" value="MinistryOfficerCredential" />
+          <div class="form-grid">
+            <div class="field-label field-full">
+              <span>Accredited Institutional Credential (TrustVC / W3C VC)</span>
+              <div class="pill-group" id="credential-pills" role="group" aria-label="Accredited Institutional Credential">
+                <button class="pill-btn" type="button" data-credential="MinistryOfficerCredential" aria-pressed="true">
+                  Ministry of Finance Officer
+                  <span class="pill-sub">DOA-MOF-2026-8841</span>
+                </button>
+                <button class="pill-btn" type="button" data-credential="LicensedCustomsBrokerCredential" aria-pressed="false">
+                  Licensed Customs Broker
+                  <span class="pill-sub">MPA-CB-2026-7719</span>
+                </button>
+                <button class="pill-btn" type="button" data-credential="CorporateRegistryCredential" aria-pressed="false">
+                  Accredited Corporate Entity
+                  <span class="pill-sub">UEN-201944812K</span>
+                </button>
+              </div>
+            </div>
+
+            <label class="field-label">
+              <span>Delegated Spend Ceiling (USD)</span>
+              <input type="number" id="spend-ceiling" value="50" min="5" max="250" step="5" />
+            </label>
+            <label class="field-label">
+              <span>Mandate Lease Expiry (Seconds)</span>
+              <input type="number" id="ttl-seconds" value="3600" min="300" max="86400" step="300" />
+            </label>
+            <label class="field-label field-full">
+              <span>Supervised Agent Identifier</span>
+              <input type="text" id="agent-id" value="sovereign-customs-auditor-01" />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-issue-mandate" type="button">Verify W3C Credential &amp; Issue Mandate</button>
+            <button class="btn btn-ghost" id="btn-reset-demo" type="button" hidden>Start Fresh Session</button>
+          </div>
+
+          <div class="result-box" id="output-stage-1" hidden></div>
+        </article>
+
+        <!-- STAGE 2 -->
+        <article class="stage-card is-locked" id="stage-2">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span class="step-num">2</span>
+              <div>
+                <h2>Read-Only Confidential Analysis</h2>
+                <p class="subtitle">Auto-runs inside a zero-leakage confidential enclave; emits a signed receipt without retaining raw citizen PII.</p>
+              </div>
+            </div>
+            <span class="badge badge-pending" id="status-stage-2">Waiting for Mandate</span>
+          </div>
+
+          <div class="policy-strip">
+            <span>Policy: <strong>Read = Auto-Run (Confidential Enclave)</strong></span>
+            <span>External Egress: <strong>DENIED</strong></span>
+            <span>Cost: <strong>$3.25</strong></span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-run-read" type="button" disabled>Execute Confidential Analysis ($3.25)</button>
+            <button class="btn btn-secondary" id="btn-test-ceiling" type="button" disabled>Test Spend-Ceiling Guard ($999)</button>
+          </div>
+
+          <div class="result-box" id="output-stage-2" hidden></div>
+        </article>
+
+        <!-- STAGE 3 -->
+        <article class="stage-card is-locked" id="stage-3">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span class="step-num">3</span>
+              <div>
+                <h2>High-Risk Write Interception &amp; Hardware Passkey Approval</h2>
+                <p class="subtitle">Consequential writes halt automatically before execution until the named officer signs a FIDO2 assertion.</p>
+              </div>
+            </div>
+            <span class="badge badge-pending" id="status-stage-3">Waiting for Mandate</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-propose-write" type="button" disabled>Agent Proposes Customs Hold Notice ($6.50)</button>
+          </div>
+
+          <div class="approval-gate" id="approval-gate" hidden>
+            <div class="approval-header">
+              <span class="badge badge-warning">EXECUTION PAUSED — HARDWARE PASSKEY REQUIRED</span>
+              <span class="mono small" id="proposal-id-label"></span>
+            </div>
+            <p id="proposal-summary"></p>
+            <dl class="kv-grid">
+              <div><dt>Target System</dt><dd id="proposal-target"></dd></div>
+              <div><dt>Estimated Cost</dt><dd id="proposal-cost"></dd></div>
+              <div class="full-span"><dt>Cryptographic Challenge Digest</dt><dd class="mono" id="proposal-digest"></dd></div>
+            </dl>
+            <div class="actions">
+              <button class="btn btn-approve" id="btn-approve-write" type="button">Approve with Hardware Passkey (FIDO2)</button>
+              <button class="btn btn-danger-outline" id="btn-deny-write" type="button">Deny Write Action</button>
+            </div>
+          </div>
+
+          <div class="result-box" id="output-stage-3" hidden></div>
+        </article>
+
+        <!-- STAGE 4 -->
+        <article class="stage-card is-locked" id="stage-4">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span class="step-num">4</span>
+              <div>
+                <h2>Instant Kill-Switch Revocation &amp; Post-Revocation Refusal</h2>
+                <p class="subtitle">Revoke the delegated authority epoch mid-flight and prove any subsequent agent attempt fails closed at $0.00.</p>
+              </div>
+            </div>
+            <span class="badge badge-pending" id="status-stage-4">Waiting for Mandate</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-danger" id="btn-revoke-mandate" type="button" disabled>Trigger Instant Kill-Switch Revocation</button>
+            <button class="btn btn-secondary" id="btn-post-revoke-attempt" type="button" disabled>Attempt Post-Revocation Agent Call</button>
+          </div>
+
+          <div class="result-box" id="output-stage-4" hidden></div>
+        </article>
+
+        <!-- STAGE 5 -->
+        <article class="stage-card is-locked" id="stage-5">
+          <div class="stage-header">
+            <div class="stage-title">
+              <span class="step-num">5</span>
+              <div>
+                <h2>Independent Receipt Export &amp; Offline Replay Verification</h2>
+                <p class="subtitle">Export the canonical audit bundle and verify every SHA-256 link, Ed25519 signature, and passkey assertion offline.</p>
+              </div>
+            </div>
+            <span class="badge badge-pending" id="status-stage-5">Waiting for Mandate</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" id="btn-export-bundle" type="button" disabled>Export Canonical Audit Bundle</button>
+            <button class="btn btn-approve" id="btn-verify-offline" type="button" disabled>Verify Bundle Offline</button>
+            <button class="btn btn-danger-outline" id="btn-tamper-test" type="button" disabled>Tamper Test (Alter 1 Field)</button>
+            <button class="btn btn-ghost" id="btn-download-json" type="button" disabled>Download JSON</button>
+            <button class="btn btn-ghost" id="btn-toggle-bundle-json" type="button" hidden aria-expanded="false">Inspect Bundle JSON</button>
+          </div>
+
+          <div class="result-box" id="output-stage-5" hidden></div>
+          <div class="code-panel" id="bundle-drawer" hidden>
+            <div class="code-panel-bar">
+              <span>Exported Canonical Audit Receipt Bundle (JSON)</span>
+              <span class="mono">SHA-256 + Ed25519</span>
+            </div>
+            <pre id="bundle-json-preview" class="code-block"></pre>
+          </div>
+        </article>
       </div>
 
-      <div class="ledger-card">
-        <div class="ledger-header">
-          <h2>Customs Receipt Chain</h2>
-          <span class="mono small">W3C VC + Ed25519</span>
+      <aside class="ledger-column">
+        <div class="ledger-card">
+          <div class="ledger-header">
+            <h2>Active Mandate Telemetry</h2>
+            <span class="badge badge-neutral" id="mandate-status-badge">No Mandate</span>
+          </div>
+          <dl class="telemetry-grid">
+            <div><dt>Mandate ID</dt><dd class="mono" id="tel-mandate-id">—</dd></div>
+            <div><dt>Authority Epoch</dt><dd class="mono" id="tel-epoch">—</dd></div>
+            <div><dt>Spent / Ceiling</dt><dd class="mono" id="tel-budget">$0.00 / $0.00</dd></div>
+            <div><dt>Signed Receipts</dt><dd class="mono" id="tel-receipt-count">0</dd></div>
+          </dl>
+          <div class="budget-bar-track" aria-label="Delegated spend utilization">
+            <div class="budget-bar-fill" id="budget-bar-fill" style="width: 0%"></div>
+          </div>
         </div>
-        <div id="customs-receipt-timeline" class="receipt-timeline">
-          <p class="empty-state">Execute a scenario or border declaration to record signed W3C Verifiable Credential customs receipts.</p>
+
+        <div class="ledger-card">
+          <div class="ledger-header">
+            <h2>Tamper-Evident Receipt Chain</h2>
+            <span class="mono small">SHA-256 + Ed25519</span>
+          </div>
+          <div id="receipt-timeline" class="receipt-timeline">
+            <p class="empty-state">Issue an accredited Agency Officer mandate to begin recording hash-chained receipts.</p>
+          </div>
         </div>
+
+        <div class="boundary-card">
+          <h3>Governance Boundary Notice</h3>
+          <p>
+            Cryptographic receipts certify <strong>who authorized execution</strong>, <strong>confidential compute isolation</strong>,
+            <strong>hardware passkey approvals</strong>, <strong>spend enforcement</strong>, and <strong>fail-closed revocation</strong>.
+            Domain output accuracy remains an <strong>independent agency assessor seam</strong> prior to final voucher disbursement.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       VIEW 04 · OFFLINE AUDITOR & GOVERNANCE BOUNDARY SPEC
+       ====================================================================== -->
+  <section class="shell" id="view-auditor" hidden aria-label="Offline Auditor and Governance Specification">
+    <div class="section-head">
+      <h2>04 · Independent Offline Auditor &amp; Institutional Governance Spec</h2>
+      <p class="section-note">Zero vendor dependency · Verifies Ed25519 signatures, hash links, passkey assertions &amp; BigInt conservation.</p>
+    </div>
+
+    <div class="auditor-grid">
+      <div class="stage-card">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">A</span>
+            <div>
+              <h2>Zero-Network Receipt Bundle Verifier</h2>
+              <p class="subtitle">Load your current session bundle or paste any exported JSON bundle to verify integrity offline.</p>
+            </div>
+          </div>
+          <span class="badge badge-neutral" id="auditor-status-badge">Ready</span>
+        </div>
+
+        <div class="actions" style="margin-bottom: 12px;">
+          <button class="btn btn-secondary" id="btn-auditor-load-mandate" type="button">Load Active Mandate Bundle</button>
+          <button class="btn btn-secondary" id="btn-auditor-load-customs" type="button">Load Latest Customs VC</button>
+          <button class="btn btn-approve" id="btn-auditor-verify" type="button">Run Offline Verification</button>
+        </div>
+
+        <label class="field-label">
+          <span>Canonical Audit Bundle or W3C VC Receipt JSON</span>
+          <textarea id="auditor-json-input" rows="12" placeholder="Run a walkthrough or click 'Load Active Mandate Bundle' / 'Load Latest Customs VC' above..."></textarea>
+        </label>
+
+        <div class="result-box" id="auditor-verify-output" hidden></div>
       </div>
 
-      <div class="boundary-card">
-        <h3>Sovereign Fiscal &amp; Audit Boundary</h3>
-        <p>
-          All tariff, VAT/GST, and port inspection splits are computed in exact <strong>BigInt minor units (cents)</strong>
-          with zero floating-point drift, guaranteeing <code>grossCents === exporterNetCents + treasuryTaxCents + portFeeCents</code>.
-          Every clearance and quarantine receipt verifies completely offline.
-        </p>
+      <div class="stage-card">
+        <div class="stage-header">
+          <div class="stage-title">
+            <span class="step-num">S</span>
+            <div>
+              <h2>Institutional Accountability Matrix</h2>
+              <p class="subtitle">Exact scope of cryptographic guarantees for Auditor General and Ministry Legal review.</p>
+            </div>
+          </div>
+          <span class="badge badge-success">ISO / W3C Aligned</span>
+        </div>
+
+        <ul class="spec-list">
+          <li>
+            <strong>Identity Binding</strong>
+            <span>W3C Verifiable Credentials &amp; TrustVC issuer DID verification (T0 fail-closed)</span>
+          </li>
+          <li>
+            <strong>Confidential Compute</strong>
+            <span>Hardware-attested enclave measurement digest + pinned runtime SHA-256; zero raw PII retention</span>
+          </li>
+          <li>
+            <strong>Human Authority Gate</strong>
+            <span>FIDO2 WebAuthn passkey countersignature required for high-risk writes &amp; strategic exports</span>
+          </li>
+          <li>
+            <strong>Fiscal Exactness</strong>
+            <span>BigInt minor-unit integer conservation: gross === net + treasuryTax + portFee (zero drift)</span>
+          </li>
+          <li>
+            <strong>Kill-Switch Guarantee</strong>
+            <span>Authority epoch increment immediately invalidates in-flight access with signed $0.00 refusal</span>
+          </li>
+          <li>
+            <strong>Assessor Seam</strong>
+            <span>Domain output accuracy remains an independent ministry assessor decision prior to disbursement</span>
+          </li>
+        </ul>
       </div>
-    </aside>
+    </div>
   </section>
 
   <script type="module" src="/app.js"></script>
