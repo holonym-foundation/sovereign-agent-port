@@ -8,358 +8,383 @@
 </head>
 <body>
   <header class="masthead">
-    <div class="masthead-top">
+    <div class="masthead-inner">
       <div class="brand-lockup">
         <div class="seal" aria-hidden="true">CPA</div>
-        <div>
-          <p class="eyebrow">CYBER PORT AUTHORITY · SOVEREIGN AI INFRASTRUCTURE</p>
-          <h1>Sovereign Agent Port Demonstrator</h1>
-        </div>
+        <h1 class="brand-title">Sovereign Agent Port Demonstrator</h1>
       </div>
-      <div class="port-meta" id="port-meta">
-        <span class="meta-chip">Connecting...</span>
-      </div>
-    </div>
 
-    <nav class="mode-bar" aria-label="Console Views">
-      <div class="mode-bar-inner" role="tablist">
+      <nav class="nav-tabs" role="tablist" aria-label="Console Views">
         <button class="mode-tab is-active" id="tab-overview" type="button" role="tab" aria-selected="true" data-view="overview">
-          01 · Big Picture &amp; Market
+          Overview
         </button>
         <button class="mode-tab" id="tab-customs" type="button" role="tab" aria-selected="false" data-view="customs">
-          02 · AI Customs &amp; Tariff Border
+          AI Customs &amp; Tariff Border
         </button>
         <button class="mode-tab" id="tab-lifecycle" type="button" role="tab" aria-selected="false" data-view="lifecycle">
-          03 · Agency Mandate Console
+          Agency Mandate
         </button>
         <button class="mode-tab" id="tab-auditor" type="button" role="tab" aria-selected="false" data-view="auditor">
-          04 · Offline Auditor
+          Offline Auditor
         </button>
+      </nav>
+
+      <div class="port-live-pill" id="port-meta">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Port Online</span>
       </div>
-    </nav>
+    </div>
   </header>
 
   <!-- ======================================================================
-       VIEW 01 · BIG PICTURE, IDENTITY GRAPHIC, AGENT TAX GRAPHIC & MARKET
+       VIEW 01 · CALM EDITORIAL OVERVIEW (ONE IDEA PER VIEWPORT)
        ====================================================================== -->
-  <main class="shell" id="view-overview">
-    <!-- Minimalist Hero + 4 Live KPIs -->
-    <section class="hero-strip" aria-label="Sovereign Port Overview">
-      <div class="hero-left">
+  <main class="editorial-shell" id="view-overview">
+    <!-- ABOVE THE FOLD: HEADLINE + ONE INTERACTIVE LIVE BORDER GATE -->
+    <section class="hero-stage" aria-label="Interactive Border Crossing">
+      <p class="hero-eyebrow">CYBER PORT AUTHORITY · SOVEREIGN AI GOVERNANCE</p>
+      <h2 class="hero-headline">A customs border for AI.</h2>
+      <p class="hero-lede">
+        Every AI agent entering your country shows a government-verified passport,
+        pays automatic digital duty, and obeys your kill-switch.
+      </p>
+
+      <!-- 3 Dead-Simple Real-World Scenarios -->
+      <div class="scenario-switcher" id="hero-scenario-pills" role="group" aria-label="Choose a live border crossing">
+        <button class="scn-pill" type="button" data-hero-scn="trade" aria-pressed="true">$10,000 AI Trade Export</button>
+        <button class="scn-pill" type="button" data-hero-scn="unlicensed" aria-pressed="false">Unlicensed Foreign Bot</button>
+        <button class="scn-pill" type="button" data-hero-scn="pii" aria-pressed="false">Citizen Data Export Attempt</button>
+      </div>
+
+      <!-- The Singular Live Interactive Border Stage -->
+      <div class="border-stage-card">
+        <div class="stage-top-bar">
+          <span class="mono small" id="stage-live-label">LIVE BORDER CHECKPOINT · CLICK ANY SCENARIO ABOVE</span>
+          <div class="stage-country-switch" id="hero-jurisdiction-pills" role="group" aria-label="Country Tariff Schedule">
+            <button class="country-btn" type="button" data-hero-policy="BARBADOS-PORT-01" aria-pressed="true">Barbados · 2.5%</button>
+            <button class="country-btn" type="button" data-hero-policy="SINGAPORE-PORT-01" aria-pressed="false">Singapore · 2.0%</button>
+          </div>
+        </div>
+
+        <div class="border-diagram">
+          <!-- LEFT: INCOMING AI AGENT -->
+          <div class="border-col">
+            <div>
+              <div class="col-kicker">01 · INCOMING AI AGENT</div>
+              <h3 class="incoming-title" id="hero-in-title">Licensed Trade Agent</h3>
+              <p class="incoming-meta" id="hero-in-meta">Commercial dataset crossing border for $10,000.00</p>
+            </div>
+            <div>
+              <span class="incoming-tag" id="hero-in-tag">Sponsor: Licensed Corp (T2)</span>
+            </div>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">→</div>
+
+          <!-- CENTER: THE NATIONAL BORDER GATE -->
+          <div class="border-col is-gate">
+            <div class="col-kicker">02 · NATIONAL BORDER GATE</div>
+            <ul class="checkpoint-list">
+              <li class="checkpoint-item">
+                <span>1. Passport &amp; 1:K Cap</span>
+                <span class="checkpoint-status is-pass" id="chk-passport">VERIFIED</span>
+              </li>
+              <li class="checkpoint-item">
+                <span>2. Safety &amp; Data Rules</span>
+                <span class="checkpoint-status is-pass" id="chk-rules">CLEARED</span>
+              </li>
+              <li class="checkpoint-item">
+                <span>3. Automatic Duty Split</span>
+                <span class="checkpoint-status is-pass" id="chk-duty">COLLECTED</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flow-arrow" aria-hidden="true">→</div>
+
+          <!-- RIGHT: INSTANT OUTCOME -->
+          <div class="border-col is-cleared" id="hero-outcome-card">
+            <div>
+              <div class="col-kicker" id="hero-out-kicker">03 · LIVE PORT DECISION</div>
+              <h3 class="outcome-stamp" id="hero-out-stamp">Cleared</h3>
+              <div class="outcome-big-num" id="hero-out-amount">$250.00</div>
+              <p class="outcome-sub" id="hero-out-sub">Collected automatically for National Treasury</p>
+            </div>
+            <div class="outcome-breakdown" id="hero-out-breakdown">
+              <span>Port Fee: $100.00</span>
+              <span>Exporter Net: $9,650.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-footer-bar">
+          <span id="hero-receipt-proof" class="mono small">Live API Verified · Signed W3C Verifiable Credential Receipt · Offline Auditable</span>
+          <button class="btn btn-ghost" id="btn-jump-customs" type="button">Inspect Full Receipt &amp; Simulator →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: HOW AGENT IDENTITY WORKS -->
+    <section class="chapter" aria-label="How Agent Identity Works">
+      <div>
+        <p class="chapter-kicker">01 · PASSPORT CONTROL</p>
+        <h2 class="chapter-title">One licensed sponsor. Bounded agents.</h2>
+        <p class="chapter-copy">
+          Anonymous software cannot cross the border. Every AI agent carries a digital passport
+          tied to a verified company or ministry, with a strict cap on how many agents that sponsor can run.
+        </p>
+
+        <div class="pill-group" id="id-tier-pills" role="group" aria-label="Select Sponsor Tier">
+          <button class="pill-btn" type="button" data-id-tier="T0" aria-pressed="false">Anonymous (T0)</button>
+          <button class="pill-btn" type="button" data-id-tier="T1" aria-pressed="false">Individual (T1)</button>
+          <button class="pill-btn" type="button" data-id-tier="T2" aria-pressed="true">Corporation (T2)</button>
+          <button class="pill-btn" type="button" data-id-tier="T3" aria-pressed="false">Ministry (T3)</button>
+        </div>
+      </div>
+
+      <div class="chapter-canvas">
+        <svg id="identity-tree-svg" viewBox="0 0 560 230" role="img" aria-label="Sponsor to bounded agent passports diagram"></svg>
+        <div class="money-proof-line">
+          <span id="id-diagram-rule">Up to 5 licensed commercial agents per verified company</span>
+          <span class="badge badge-success" id="id-diagram-badge">1:5 CAP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: HOW THE AGENT TAX WORKS -->
+    <section class="chapter" aria-label="How Automatic AI Duty Works">
+      <div>
+        <p class="chapter-kicker">02 · AUTOMATIC AI DUTY</p>
+        <h2 class="chapter-title">Tax collected at the moment of crossing.</h2>
+        <p class="chapter-copy">
+          When an AI agent exports commercial data or sells an automated service across borders,
+          statutory tariff and port fees split directly to National Treasury in exact integer cents.
+        </p>
+
+        <div class="pill-group" id="tax-preset-pills" role="group" aria-label="Select Transaction Size">
+          <button class="pill-btn" type="button" data-tax-preset="export10k" aria-pressed="true">$10,000 Export</button>
+          <button class="pill-btn" type="button" data-tax-preset="api50k" aria-pressed="false">$50,000 AI API (+VAT)</button>
+          <button class="pill-btn" type="button" data-tax-preset="trade250k" aria-pressed="false">$250,000 Trade</button>
+        </div>
+      </div>
+
+      <div class="chapter-canvas">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap;">
+          <div>
+            <span class="mono small" style="color:var(--ink-subtle);">GROSS CROSSING VALUE</span>
+            <div class="mono" id="tax-gross-display" style="font-size:32px; font-weight:700; letter-spacing:-0.03em;">$10,000.00</div>
+          </div>
+          <span class="badge badge-success" id="tax-diagram-badge">BARBADOS-PORT-01 · USD</span>
+        </div>
+
+        <div class="money-bar-track" aria-label="Proportional tariff split">
+          <div class="money-seg-net" id="tax-bar-net" style="width:96.5%"></div>
+          <div class="money-seg-tax" id="tax-bar-tax" style="width:2.5%"></div>
+          <div class="money-seg-fee" id="tax-bar-fee" style="width:1%"></div>
+        </div>
+
+        <div class="money-figures">
+          <div class="money-fig is-tax">
+            <span class="money-fig-label">National Treasury</span>
+            <strong class="money-fig-val" id="tax-fig-treasury">$250.00</strong>
+            <span class="money-fig-sub" id="tax-sub-treasury">2.50% Export Tariff</span>
+          </div>
+          <div class="money-fig is-fee">
+            <span class="money-fig-label">Port Authority Fee</span>
+            <strong class="money-fig-val" id="tax-fig-port">$100.00</strong>
+            <span class="money-fig-sub" id="tax-sub-port">1.00% Inspection</span>
+          </div>
+          <div class="money-fig">
+            <span class="money-fig-label">Exporter Keeps</span>
+            <strong class="money-fig-val" id="tax-fig-net">$9,650.00</strong>
+            <span class="money-fig-sub" id="tax-sub-net">96.50% Net</span>
+          </div>
+        </div>
+
+        <div class="money-proof-line">
+          <span id="tax-diagram-equation">Exact cents: 1000000 = 965000 + 25000 + 10000</span>
+          <span>Zero rounding drift</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: ONE CLEAN SWITCHABLE INFRASTRUCTURE SECTION -->
+    <section class="chapter-full" aria-label="Guardrails and Sovereign Compute">
+      <div class="chapter-full-head">
         <div>
-          <p class="hero-kicker">MINISTRY OF FINANCE · CUSTOMS · GOVTECH REGULATORS</p>
-          <h2 class="hero-title">Sovereign border control for AI agents.</h2>
-          <p class="hero-sub">License agents. Route sovereign compute. Collect automatic AI tariffs.</p>
+          <p class="chapter-kicker">03 · INFRASTRUCTURE &amp; SAFETY</p>
+          <h2 class="chapter-title">Hard guardrails. Approved sovereign compute.</h2>
         </div>
 
-        <div class="hero-controls">
-          <button class="btn btn-primary" id="btn-ministerial-walkthrough" type="button">
-            Run Live Border Demo
-          </button>
-          <div class="pill-group" id="hero-jurisdiction-pills" role="group" aria-label="Port Jurisdiction">
-            <button class="pill-btn" type="button" data-hero-policy="BARBADOS-PORT-01" aria-pressed="true">BARBADOS · 2.5%</button>
-            <button class="pill-btn" type="button" data-hero-policy="SINGAPORE-PORT-01" aria-pressed="false">SINGAPORE · 2.0%</button>
+        <div class="stage-country-switch" id="infra-mode-pills" role="group" aria-label="Switch Infrastructure View">
+          <button class="country-btn" type="button" data-infra-mode="guardrails" aria-pressed="true">6 Hard Guardrails</button>
+          <button class="country-btn" type="button" data-infra-mode="compute" aria-pressed="false">4 Compute Venues</button>
+        </div>
+      </div>
+
+      <!-- Panel A: 6 Clean Guardrails -->
+      <div class="infra-grid" id="infra-panel-guardrails">
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small" style="color:var(--ink-subtle);">01</span>
+            <span class="badge badge-success">ENFORCED</span>
           </div>
-          <button class="btn btn-ghost" id="btn-jump-customs" type="button">Customs Simulator →</button>
+          <div>
+            <h4>Hard Spend Ceiling</h4>
+            <p>Agents cannot spend a single dollar past their officer-approved cap.</p>
+          </div>
+          <div class="infra-metric">Over-cap → Blocked at $0.00</div>
         </div>
-        <div class="result-box" id="overview-walkthrough-output" hidden></div>
+
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small" style="color:var(--ink-subtle);">02</span>
+            <span class="badge badge-success">ENFORCED</span>
+          </div>
+          <div>
+            <h4>1:K Sponsor Slot Cap</h4>
+            <p>Prevents unlicensed agent swarms by capping slots per verified sponsor.</p>
+          </div>
+          <div class="infra-metric">T2 Corp = 5 · T3 Ministry = 20</div>
+        </div>
+
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small" style="color:var(--ink-subtle);">03</span>
+            <span class="badge badge-danger">ZERO LEAK</span>
+          </div>
+          <div>
+            <h4>Citizen Data Quarantine</h4>
+            <p>Raw citizen records cannot leave national enclaves without statutory clearance.</p>
+          </div>
+          <div class="infra-metric">External PII Egress → Denied</div>
+        </div>
+
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small" style="color:var(--ink-subtle);">04</span>
+            <span class="badge badge-success">VERIFIED</span>
+          </div>
+          <div>
+            <h4>AI Safety Floor</h4>
+            <p>Every foreign model must clear the host country's IMDA AI Verify score.</p>
+          </div>
+          <div class="infra-metric">Barbados ≥ 80 · Singapore ≥ 85</div>
+        </div>
+
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small" style="color:var(--ink-subtle);">05</span>
+            <span class="badge badge-warning">HUMAN SIGN</span>
+          </div>
+          <div>
+            <h4>Officer Passkey Gate</h4>
+            <p>High-risk state actions pause until a named officer taps a FIDO2 hardware key.</p>
+          </div>
+          <div class="infra-metric">Mandatory Human Approval</div>
+        </div>
+
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small" style="color:var(--ink-subtle);">06</span>
+            <span class="badge badge-danger">INSTANT</span>
+          </div>
+          <div>
+            <h4>Emergency Kill-Switch</h4>
+            <p>Revoke any agent's authority mid-flight and prove zero post-halt spend.</p>
+          </div>
+          <div class="infra-metric">Instant Revocation · Signed Proof</div>
+        </div>
       </div>
 
-      <aside class="hero-kpi-grid" aria-label="Live Port Telemetry">
-        <div class="kpi-cell">
-          <span class="kpi-label">Cleared Crossings</span>
-          <strong class="kpi-value is-green" id="ov-kpi-cleared">0</strong>
-          <span class="kpi-sub">W3C VC issued</span>
+      <!-- Panel B: 4 Accredited Sovereign Compute Venues -->
+      <div class="venue-grid" id="infra-panel-compute" hidden>
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small">SG · SINGAPORE CENTRAL</span>
+            <span class="badge badge-success">ZERO-PII ENCLAVE</span>
+          </div>
+          <div>
+            <h4>GovCloud Confidential Enclave</h4>
+            <p>Hardware-isolated AMD SEV-SNP enclave for T2 &amp; T3 workloads.</p>
+          </div>
+          <div>
+            <div class="infra-metric" style="display:flex; justify-content:space-between;">
+              <span>$3.25 / run</span><span>4 / 20 slots</span>
+            </div>
+            <div class="slot-bar"><div class="slot-bar-fill" style="width:20%"></div></div>
+          </div>
         </div>
-        <div class="kpi-cell">
-          <span class="kpi-label">Treasury Tax Collected</span>
-          <strong class="kpi-value" id="ov-kpi-treasury">$0.00</strong>
-          <span class="kpi-sub" id="ov-kpi-policy">BARBADOS-PORT-01</span>
+
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small">BB · BRIDGETOWN PRIMARY</span>
+            <span class="badge badge-success">ZERO-PII ENCLAVE</span>
+          </div>
+          <div>
+            <h4>National Sovereign TEE Cluster</h4>
+            <p>Domestic Intel TDX residency for customs and treasury analysis.</p>
+          </div>
+          <div>
+            <div class="infra-metric" style="display:flex; justify-content:space-between;">
+              <span>$2.80 / run</span><span>3 / 20 slots</span>
+            </div>
+            <div class="slot-bar"><div class="slot-bar-fill" style="width:15%"></div></div>
+          </div>
         </div>
-        <div class="kpi-cell">
-          <span class="kpi-label">Quarantined / Blocked</span>
-          <strong class="kpi-value is-red" id="ov-kpi-quarantined">0</strong>
-          <span class="kpi-sub">$0.00 leaked</span>
+
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small">EU · FRANKFURT SOVEREIGN</span>
+            <span class="badge badge-neutral">HSM / ISO 27001</span>
+          </div>
+          <div>
+            <h4>Regional Financial Enclave</h4>
+            <p>Hardware security module boundary for regulated cross-border finance.</p>
+          </div>
+          <div>
+            <div class="infra-metric" style="display:flex; justify-content:space-between;">
+              <span>$4.10 / run</span><span>6 / 15 slots</span>
+            </div>
+            <div class="slot-bar"><div class="slot-bar-fill" style="width:40%"></div></div>
+          </div>
         </div>
-        <div class="kpi-cell">
-          <span class="kpi-label">Signed Audit Receipts</span>
-          <strong class="kpi-value" id="ov-kpi-receipts">0</strong>
-          <span class="kpi-sub" id="ov-kpi-epoch">Ed25519 · Epoch 1</span>
-        </div>
-      </aside>
-    </section>
 
-    <!-- VISUAL 1: BIG-PICTURE ARCHITECTURE SVG BLUEPRINT -->
-    <section class="section-block panel-frame" aria-label="End-to-End Sovereign Port Blueprint">
-      <div class="panel-bar">
-        <h2>01 · Big-Picture Architecture — Registration to Treasury Settlement</h2>
-        <span class="badge badge-success" id="ov-authority-state">FAIL-CLOSED ACTIVE</span>
-      </div>
-
-      <div class="blueprint-svg-wrap">
-        <svg class="blueprint-svg" viewBox="0 0 1200 176" role="img" aria-label="Five-stage Sovereign Agent Port schematic">
-          <defs>
-            <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#141414" />
-            </marker>
-          </defs>
-
-          <!-- Flow Arrows -->
-          <line x1="216" y1="88" x2="246" y2="88" stroke="#141414" stroke-width="1.6" marker-end="url(#arrow-ink)" />
-          <line x1="456" y1="88" x2="486" y2="88" stroke="#141414" stroke-width="1.6" marker-end="url(#arrow-ink)" />
-          <line x1="696" y1="88" x2="726" y2="88" stroke="#141414" stroke-width="1.6" marker-end="url(#arrow-ink)" />
-          <line x1="936" y1="88" x2="966" y2="88" stroke="#141414" stroke-width="1.6" marker-end="url(#arrow-ink)" />
-
-          <!-- Node 01: Identity Gate -->
-          <g class="svg-node is-selected" id="pipe-accredit" data-pipe="accredit" transform="translate(8,14)">
-            <rect class="node-box" width="208" height="148" />
-            <rect class="node-bar" width="208" height="5" fill="#141414" />
-            <text class="node-kicker" x="14" y="28" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#55534c">01 · IDENTITY GATE</text>
-            <text class="node-kicker" id="pipe-state-accredit" x="194" y="28" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#11613b">READY</text>
-            <!-- Vector Icon: 1:K Sponsor Tree -->
-            <g transform="translate(14,40)" stroke="currentColor" fill="none" stroke-width="1.5">
-              <rect x="0" y="0" width="26" height="14" stroke="#11613b" fill="#e7f3ec" />
-              <line x1="13" y1="14" x2="13" y2="23" stroke="#78756c" />
-              <line x1="4" y1="23" x2="22" y2="23" stroke="#78756c" />
-              <circle cx="4" cy="29" r="3" fill="#11613b" stroke="none" />
-              <circle cx="13" cy="29" r="3" fill="#11613b" stroke="none" />
-              <circle cx="22" cy="29" r="3" fill="#11613b" stroke="none" />
-            </g>
-            <text class="node-title" x="14" y="96" font-size="15" font-weight="700" fill="#111111">W3C VC · 1:K License</text>
-            <text class="node-val" x="14" y="116" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#111111">T0 BLOCKED · T2=5 · T3=20</text>
-            <text class="node-sub" x="14" y="134" font-family="ui-monospace, monospace" font-size="10" fill="#78756c">Sponsor-bound passports</text>
-          </g>
-
-          <!-- Node 02: Policy & Tariff -->
-          <g class="svg-node" id="pipe-policy" data-pipe="policy" transform="translate(248,14)">
-            <rect class="node-box" width="208" height="148" />
-            <rect class="node-bar" width="208" height="5" fill="#141414" />
-            <text class="node-kicker" x="14" y="28" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#55534c">02 · BORDER POLICY</text>
-            <text class="node-kicker" id="pipe-state-policy" x="194" y="28" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#55534c">ARMED</text>
-            <!-- Vector Icon: Rule Scale -->
-            <g transform="translate(14,40)" fill="none" stroke-width="1.5">
-              <rect x="0" y="2" width="32" height="6" stroke="#141414" />
-              <rect x="0" y="13" width="24" height="6" stroke="#11613b" fill="#e7f3ec" />
-              <rect x="0" y="24" width="16" height="6" stroke="#d91e18" fill="#fbeaea" />
-            </g>
-            <text class="node-title" x="14" y="96" font-size="15" font-weight="700" fill="#111111">Tariff &amp; IMDA Rules</text>
-            <text class="node-val" id="svg-policy-rate" x="14" y="116" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#111111">2.50% TAX · IMDA ≥ 80</text>
-            <text class="node-sub" x="14" y="134" font-family="ui-monospace, monospace" font-size="10" fill="#78756c">Embargo + PII screening</text>
-          </g>
-
-          <!-- Node 03: Sovereign Compute -->
-          <g class="svg-node" id="pipe-compute" data-pipe="compute" transform="translate(488,14)">
-            <rect class="node-box" width="208" height="148" />
-            <rect class="node-bar" width="208" height="5" fill="#141414" />
-            <text class="node-kicker" x="14" y="28" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#55534c">03 · COMPUTE MARKET</text>
-            <text class="node-kicker" id="pipe-state-compute" x="194" y="28" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#55534c">ENCLAVE</text>
-            <!-- Vector Icon: Enclave Chip -->
-            <g transform="translate(14,40)" fill="none" stroke="#141414" stroke-width="1.5">
-              <rect x="6" y="4" width="22" height="22" fill="#eceae2" />
-              <rect x="11" y="9" width="12" height="12" fill="#141414" />
-              <line x1="0" y1="10" x2="6" y2="10" /><line x1="0" y1="20" x2="6" y2="20" />
-              <line x1="28" y1="10" x2="34" y2="10" /><line x1="28" y1="20" x2="34" y2="20" />
-            </g>
-            <text class="node-title" x="14" y="96" font-size="15" font-weight="700" fill="#111111">Attested TEE Venues</text>
-            <text class="node-val" x="14" y="116" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#111111">SG · BB · EU · 4 VENUES</text>
-            <text class="node-sub" x="14" y="134" font-family="ui-monospace, monospace" font-size="10" fill="#78756c">Zero raw PII egress</text>
-          </g>
-
-          <!-- Node 04: Guardrails & Kill-Switch -->
-          <g class="svg-node" id="pipe-guardrails" data-pipe="guardrails" transform="translate(728,14)">
-            <rect class="node-box" width="208" height="148" />
-            <rect class="node-bar" width="208" height="5" fill="#d91e18" />
-            <text class="node-kicker" x="14" y="28" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#55534c">04 · CONTROL</text>
-            <text class="node-kicker" id="pipe-state-guardrails" x="194" y="28" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#d91e18">ARMED</text>
-            <!-- Vector Icon: Passkey + Switch -->
-            <g transform="translate(14,40)" fill="none" stroke-width="1.6">
-              <circle cx="10" cy="15" r="7" stroke="#9a5b00" fill="#fcf3e1" />
-              <line x1="17" y1="15" x2="32" y2="15" stroke="#9a5b00" />
-              <line x1="26" y1="15" x2="26" y2="21" stroke="#9a5b00" />
-              <line x1="31" y1="15" x2="31" y2="20" stroke="#9a5b00" />
-            </g>
-            <text class="node-title" x="14" y="96" font-size="15" font-weight="700" fill="#111111">FIDO2 &amp; Kill-Switch</text>
-            <text class="node-val" x="14" y="116" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#111111">PASSKEY WRITE · $0 HALT</text>
-            <text class="node-sub" x="14" y="134" font-family="ui-monospace, monospace" font-size="10" fill="#78756c">Instant epoch revocation</text>
-          </g>
-
-          <!-- Node 05: Treasury & Audit -->
-          <g class="svg-node" id="pipe-receipt" data-pipe="receipt" transform="translate(968,14)">
-            <rect class="node-box" width="224" height="148" />
-            <rect class="node-bar" width="224" height="5" fill="#11613b" />
-            <text class="node-kicker" x="14" y="28" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#55534c">05 · TREASURY &amp; AUDIT</text>
-            <text class="node-kicker" id="pipe-state-receipt" x="210" y="28" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#11613b">STANDBY</text>
-            <!-- Vector Icon: Hash Chain -->
-            <g transform="translate(14,42)" fill="none" stroke="#11613b" stroke-width="1.5">
-              <rect x="0" y="4" width="12" height="16" fill="#e7f3ec" />
-              <line x1="12" y1="12" x2="18" y2="12" />
-              <rect x="18" y="4" width="12" height="16" fill="#e7f3ec" />
-              <line x1="30" y1="12" x2="36" y2="12" />
-              <rect x="36" y="4" width="12" height="16" fill="#11613b" />
-            </g>
-            <text class="node-title" x="14" y="96" font-size="15" font-weight="700" fill="#111111">Atomic Split + Receipt</text>
-            <text class="node-val" id="svg-treasury-val" x="14" y="116" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#11613b">$0.00 COLLECTED</text>
-            <text class="node-sub" x="14" y="134" font-family="ui-monospace, monospace" font-size="10" fill="#78756c">Offline Ed25519 replay</text>
-          </g>
-        </svg>
-      </div>
-
-      <div class="pipe-spec-strip" id="pipe-inspector" aria-live="polite">
-        <span class="pipe-spec-title" id="pipe-detail-title">01 · Identity Gate — Sponsor-Bound 1:K Agent Licensing</span>
-        <div class="pipe-spec-pills" id="pipe-detail-kv">
-          <span class="spec-kv-pill">CREDENTIAL: <strong>W3C VC / TrustVC</strong></span>
-          <span class="spec-kv-pill">T0 ANONYMOUS: <strong>BLOCKED (403)</strong></span>
-          <span class="spec-kv-pill">SLOT CAP: <strong>T2=5 · T3=20</strong></span>
+        <div class="infra-card">
+          <div class="infra-card-top">
+            <span class="mono small">BB / SG · FEDERATED EDGE</span>
+            <span class="badge badge-pending">T1–T2 ADVISORY</span>
+          </div>
+          <div>
+            <h4>Commercial Border Edge</h4>
+            <p>Read-only sandbox for licensed commercial agents under 1:5 caps.</p>
+          </div>
+          <div>
+            <div class="infra-metric" style="display:flex; justify-content:space-between;">
+              <span>$1.40 / run</span><span>2 / 5 slots</span>
+            </div>
+            <div class="slot-bar"><div class="slot-bar-fill" style="width:40%"></div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- VISUAL 2: HOW AGENT IDENTITY WORKS  +  HOW THE AGENT TAX WORKS -->
-    <section class="explainer-grid" aria-label="Interactive Identity and Agent Tax Visualizers">
-      <!-- LEFT GRAPHIC: AGENT IDENTITY (1:K SPONSOR TREE) -->
-      <article class="panel-frame">
-        <div class="panel-bar">
-          <h3>How Agent Identity Works · 1:K Sponsor Licensing</h3>
-          <div class="pill-group" id="id-tier-pills" role="group" aria-label="Inspect Trust Tier">
-            <button class="pill-btn" type="button" data-id-tier="T0" aria-pressed="false">T0 Anonymous</button>
-            <button class="pill-btn" type="button" data-id-tier="T1" aria-pressed="false">T1 Individual</button>
-            <button class="pill-btn" type="button" data-id-tier="T2" aria-pressed="true">T2 Commercial</button>
-            <button class="pill-btn" type="button" data-id-tier="T3" aria-pressed="false">T3 Sovereign</button>
-          </div>
-        </div>
-        <div class="diagram-body">
-          <div class="diagram-svg-box">
-            <svg id="identity-tree-svg" viewBox="0 0 560 210" role="img" aria-label="Agent identity sponsor licensing tree"></svg>
-          </div>
-          <div class="diagram-footer-bar">
-            <span id="id-diagram-rule"><strong>T2 Licensed Corp:</strong> Max 5 concurrent agents · Advisory &amp; Commercial Export</span>
-            <span class="badge badge-success" id="id-diagram-badge">ADMITTED · 1:5 CAP</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- RIGHT GRAPHIC: HOW THE AGENT TAX WORKS (LIVE SANKEY SPLIT) -->
-      <article class="panel-frame">
-        <div class="panel-bar">
-          <h3>How the Agent Tax Works · Atomic Treasury Split</h3>
-          <div class="pill-group" id="tax-preset-pills" role="group" aria-label="Select Crossing Preset">
-            <button class="pill-btn" type="button" data-tax-preset="export10k" aria-pressed="true">$10k Data Export</button>
-            <button class="pill-btn" type="button" data-tax-preset="api50k" aria-pressed="false">$50k API (+VAT)</button>
-            <button class="pill-btn" type="button" data-tax-preset="trade250k" aria-pressed="false">$250k Trade</button>
-          </div>
-        </div>
-        <div class="diagram-body">
-          <div class="diagram-svg-box">
-            <svg id="tax-split-svg" viewBox="0 0 560 210" role="img" aria-label="Atomic Agent Tax Treasury Split diagram"></svg>
-          </div>
-          <div class="diagram-footer-bar">
-            <span id="tax-diagram-equation"><strong>BigInt Exact:</strong> 1000000¢ = 965000¢ + 25000¢ + 10000¢</span>
-            <span class="badge badge-success" id="tax-diagram-badge">ZERO DRIFT</span>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- VISUAL 3: COMPUTE MARKET MATRIX + 6 COMPACT CIRCUIT-BREAKER GUARDRAILS -->
-    <section class="dual-overview-grid" aria-label="Compute Providers and Guardrail Circuit Breakers">
-      <div class="panel-frame">
-        <div class="panel-bar">
-          <h3>02 · Accredited Compute Providers</h3>
-          <div class="pill-group" id="market-filter-group" role="group" aria-label="Filter compute providers">
-            <button class="pill-btn" type="button" data-market-filter="all" aria-pressed="true">All</button>
-            <button class="pill-btn" type="button" data-market-filter="T3" aria-pressed="false">T3 Sovereign</button>
-            <button class="pill-btn" type="button" data-market-filter="T2" aria-pressed="false">T2 Commercial</button>
-            <button class="pill-btn" type="button" data-market-filter="enclave" aria-pressed="false">Zero-PII</button>
-          </div>
-        </div>
-        <div class="market-table-wrap">
-          <table class="market-table">
-            <thead>
-              <tr>
-                <th>Venue &amp; Hardware</th>
-                <th>Residency</th>
-                <th>Tiers</th>
-                <th>Rate</th>
-                <th>Slots</th>
-              </tr>
-            </thead>
-            <tbody id="compute-market-body"></tbody>
-          </table>
-        </div>
+    <!-- Quiet Footer Next-Step Bar -->
+    <section class="next-actions-bar" aria-label="Deep Dive Tools">
+      <div>
+        <h3>Ready to test custom scenarios or verify receipts?</h3>
+        <p>Every action on this site calls the live Port Authority engine and emits real signed receipts.</p>
       </div>
-
-      <div class="panel-frame">
-        <div class="panel-bar">
-          <h3>03 · 6 Hard Guardrails (Circuit Breakers)</h3>
-          <span class="badge badge-success" id="guardrails-summary-badge">6 / 6 ARMED</span>
-        </div>
-        <div class="breaker-grid" id="guardrails-grid">
-          <div class="breaker-tile">
-            <div class="breaker-head">
-              <span class="breaker-lamp"><span class="lamp-dot" id="lamp-spend"></span>RAIL 01</span>
-              <span class="badge badge-neutral" id="gr-spend-badge">ARMED</span>
-            </div>
-            <h4 class="breaker-title">Spend Ceiling</h4>
-            <div class="breaker-stat" id="gr-spend-metric">$0.00 / $50.00</div>
-            <div class="breaker-sub">Over-cap → HTTP 402 · $0</div>
-          </div>
-
-          <div class="breaker-tile">
-            <div class="breaker-head">
-              <span class="breaker-lamp"><span class="lamp-dot" id="lamp-slots"></span>RAIL 02</span>
-              <span class="badge badge-neutral" id="gr-slots-badge">ARMED</span>
-            </div>
-            <h4 class="breaker-title">1:K Sponsor Cap</h4>
-            <div class="breaker-stat" id="gr-slots-metric">0 Active · T2=5 / T3=20</div>
-            <div class="breaker-sub">Anti-swarm identity cap</div>
-          </div>
-
-          <div class="breaker-tile">
-            <div class="breaker-head">
-              <span class="breaker-lamp"><span class="lamp-dot" id="lamp-pii"></span>RAIL 03</span>
-              <span class="badge badge-neutral" id="gr-pii-badge">ARMED</span>
-            </div>
-            <h4 class="breaker-title">Zero-PII Egress</h4>
-            <div class="breaker-stat" id="gr-pii-metric">Egress DENIED</div>
-            <div class="breaker-sub">Citizen PII → Quarantined</div>
-          </div>
-
-          <div class="breaker-tile">
-            <div class="breaker-head">
-              <span class="breaker-lamp"><span class="lamp-dot" id="lamp-imda"></span>RAIL 04</span>
-              <span class="badge badge-neutral" id="gr-imda-badge">ARMED</span>
-            </div>
-            <h4 class="breaker-title">IMDA Safety Floor</h4>
-            <div class="breaker-stat" id="gr-imda-metric">BB ≥ 80 · SG ≥ 85</div>
-            <div class="breaker-sub">Pre-crossing safety gate</div>
-          </div>
-
-          <div class="breaker-tile">
-            <div class="breaker-head">
-              <span class="breaker-lamp"><span class="lamp-dot" id="lamp-passkey"></span>RAIL 05</span>
-              <span class="badge badge-neutral" id="gr-passkey-badge">ARMED</span>
-            </div>
-            <h4 class="breaker-title">FIDO2 Write Gate</h4>
-            <div class="breaker-stat" id="gr-passkey-metric">Officer Sign Required</div>
-            <div class="breaker-sub">High-risk writes + weights</div>
-          </div>
-
-          <div class="breaker-tile">
-            <div class="breaker-head">
-              <span class="breaker-lamp"><span class="lamp-dot" id="lamp-killswitch"></span>RAIL 06</span>
-              <span class="badge badge-neutral" id="gr-killswitch-badge">ARMED</span>
-            </div>
-            <h4 class="breaker-title">Epoch Kill-Switch</h4>
-            <div class="breaker-stat" id="gr-killswitch-metric">Leakage: $0.00</div>
-            <div class="breaker-sub">Post-revoke → HTTP 401</div>
-          </div>
-        </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-footer-customs" type="button">AI Customs Simulator</button>
+        <button class="btn btn-secondary" id="btn-footer-lifecycle" type="button">Officer Kill-Switch Console</button>
+        <button class="btn btn-ghost" id="btn-footer-auditor" type="button">Offline Auditor</button>
       </div>
     </section>
   </main>
 
   <!-- ======================================================================
-       VIEW 02 · AI CUSTOMS & TARIFF BORDER
+       VIEW 02 · AI CUSTOMS & TARIFF BORDER (FULL INTERACTIVE SIMULATOR)
        ====================================================================== -->
   <section class="shell" id="view-customs" hidden aria-label="AI Customs and Tariff Border">
     <div class="layout">
@@ -427,7 +452,7 @@
               <div>
                 <div class="scenario-top">
                   <span class="badge badge-warning">TARIFF SPLIT</span>
-                  <span class="mono small">BIGINT CENTS</span>
+                  <span class="mono small">EXACT CENTS</span>
                 </div>
                 <h3>$10,000 Commercial Export</h3>
                 <p>Atomic National Treasury tariff + port fee split.</p>
@@ -442,7 +467,7 @@
                   <span class="mono small">$0.00 LEAK</span>
                 </div>
                 <h3>Citizen PII / Revoked Sponsor</h3>
-                <p>Fail-closed refusal + signed W3C VC quarantine receipt.</p>
+                <p>Fail-closed refusal + signed quarantine receipt.</p>
               </div>
               <div class="actions">
                 <button class="btn btn-danger" id="btn-scn-pii" type="button">Test PII Block</button>
@@ -483,24 +508,17 @@
           <div id="customs-result-panel" hidden>
             <div class="result-box" id="customs-decision-banner"></div>
 
-            <div class="split-bar-wrap">
-              <div class="split-bar-track" aria-label="Atomic tariff split proportions">
-                <div class="split-seg-net" id="split-bar-net" style="width: 100%"></div>
-                <div class="split-seg-treasury" id="split-bar-treasury" style="width: 0%"></div>
-                <div class="split-seg-port" id="split-bar-port" style="width: 0%"></div>
-              </div>
-              <div class="split-legend">
-                <span><span class="swatch" style="background: var(--ink)"></span>Exporter Net</span>
-                <span><span class="swatch" style="background: var(--forest)"></span>National Treasury Tax</span>
-                <span><span class="swatch" style="background: var(--amber)"></span>Port Fee</span>
-              </div>
+            <div class="split-bar-track" aria-label="Atomic tariff split proportions">
+              <div class="split-seg-net" id="split-bar-net" style="width: 100%"></div>
+              <div class="split-seg-treasury" id="split-bar-treasury" style="width: 0%"></div>
+              <div class="split-seg-port" id="split-bar-port" style="width: 0%"></div>
             </div>
 
             <div class="split-grid" id="customs-split-grid">
               <div class="split-metric">
                 <span class="split-label">Gross Value</span>
                 <strong class="split-value" id="split-gross">$0.00</strong>
-                <span class="mono small" id="split-gross-cents">0 cents</span>
+                <span class="mono small" id="split-gross-cents">0¢</span>
               </div>
               <div class="split-metric split-treasury">
                 <span class="split-label">Treasury Tax</span>
@@ -515,7 +533,7 @@
               <div class="split-metric split-net">
                 <span class="split-label">Exporter Net</span>
                 <strong class="split-value" id="split-net">$0.00</strong>
-                <span class="mono small" id="split-net-cents">0 cents</span>
+                <span class="mono small" id="split-net-cents">0¢</span>
               </div>
             </div>
 
@@ -647,29 +665,22 @@
        VIEW 03 · AGENCY MANDATE LIFECYCLE
        ====================================================================== -->
   <section class="shell" id="view-lifecycle" hidden aria-label="Cyber Port Mandate Lifecycle">
-    <div class="section-block">
-      <div class="step-rail" aria-label="5-Stage Mandate Progress">
-        <button class="step-rail-btn" type="button" id="rail-1" data-scroll-target="stage-1">
-          <span class="rail-idx">STAGE 01</span>
-          <span class="rail-name">Issue Mandate</span>
-        </button>
-        <button class="step-rail-btn" type="button" id="rail-2" data-scroll-target="stage-2">
-          <span class="rail-idx">STAGE 02</span>
-          <span class="rail-name">Enclave Read</span>
-        </button>
-        <button class="step-rail-btn" type="button" id="rail-3" data-scroll-target="stage-3">
-          <span class="rail-idx">STAGE 03</span>
-          <span class="rail-name">FIDO2 Write</span>
-        </button>
-        <button class="step-rail-btn" type="button" id="rail-4" data-scroll-target="stage-4">
-          <span class="rail-idx">STAGE 04</span>
-          <span class="rail-name">Kill-Switch</span>
-        </button>
-        <button class="step-rail-btn" type="button" id="rail-5" data-scroll-target="stage-5">
-          <span class="rail-idx">STAGE 05</span>
-          <span class="rail-name">Offline Replay</span>
-        </button>
-      </div>
+    <div class="step-rail" aria-label="5-Stage Mandate Progress">
+      <button class="step-rail-btn" type="button" id="rail-1" data-scroll-target="stage-1">
+        <span class="rail-idx">STAGE 01</span><span class="rail-name">Issue Mandate</span>
+      </button>
+      <button class="step-rail-btn" type="button" id="rail-2" data-scroll-target="stage-2">
+        <span class="rail-idx">STAGE 02</span><span class="rail-name">Enclave Read</span>
+      </button>
+      <button class="step-rail-btn" type="button" id="rail-3" data-scroll-target="stage-3">
+        <span class="rail-idx">STAGE 03</span><span class="rail-name">FIDO2 Write</span>
+      </button>
+      <button class="step-rail-btn" type="button" id="rail-4" data-scroll-target="stage-4">
+        <span class="rail-idx">STAGE 04</span><span class="rail-name">Kill-Switch</span>
+      </button>
+      <button class="step-rail-btn" type="button" id="rail-5" data-scroll-target="stage-5">
+        <span class="rail-idx">STAGE 05</span><span class="rail-name">Offline Replay</span>
+      </button>
     </div>
 
     <div class="layout">
@@ -692,16 +703,13 @@
               <span>Institutional Credential (TrustVC / W3C VC)</span>
               <div class="pill-group" id="credential-pills" role="group" aria-label="Institutional Credential">
                 <button class="pill-btn" type="button" data-credential="MinistryOfficerCredential" aria-pressed="true">
-                  Ministry of Finance
-                  <span class="pill-sub">DOA-MOF-2026-8841</span>
+                  Ministry of Finance<span class="pill-sub">DOA-MOF-2026-8841</span>
                 </button>
                 <button class="pill-btn" type="button" data-credential="LicensedCustomsBrokerCredential" aria-pressed="false">
-                  Licensed Broker
-                  <span class="pill-sub">MPA-CB-2026-7719</span>
+                  Licensed Broker<span class="pill-sub">MPA-CB-2026-7719</span>
                 </button>
                 <button class="pill-btn" type="button" data-credential="CorporateRegistryCredential" aria-pressed="false">
-                  Corporate Entity
-                  <span class="pill-sub">UEN-201944812K</span>
+                  Corporate Entity<span class="pill-sub">UEN-201944812K</span>
                 </button>
               </div>
             </div>
@@ -740,17 +748,10 @@
             <span class="badge badge-pending" id="status-stage-2">Locked</span>
           </div>
 
-          <div class="policy-strip">
-            <span>Mode: <strong>Auto-Run Enclave</strong></span>
-            <span>Egress: <strong>DENIED</strong></span>
-            <span>Cost: <strong>$3.25</strong></span>
-          </div>
-
           <div class="actions">
             <button class="btn btn-primary" id="btn-run-read" type="button" disabled>Run Enclave Read ($3.25)</button>
             <button class="btn btn-secondary" id="btn-test-ceiling" type="button" disabled>Test Spend Cap ($999)</button>
           </div>
-
           <div class="result-box" id="output-stage-2" hidden></div>
         </article>
 
@@ -806,7 +807,6 @@
             <button class="btn btn-danger" id="btn-revoke-mandate" type="button" disabled>Trigger Kill-Switch</button>
             <button class="btn btn-secondary" id="btn-post-revoke-attempt" type="button" disabled>Test Post-Revoke Call</button>
           </div>
-
           <div class="result-box" id="output-stage-4" hidden></div>
         </article>
 
@@ -833,8 +833,7 @@
           <div class="result-box" id="output-stage-5" hidden></div>
           <div class="code-panel" id="bundle-drawer" hidden>
             <div class="code-panel-bar">
-              <span>Canonical Audit Bundle</span>
-              <span class="mono">SHA-256 + Ed25519</span>
+              <span>Canonical Audit Bundle</span><span class="mono">SHA-256 + Ed25519</span>
             </div>
             <pre id="bundle-json-preview" class="code-block"></pre>
           </div>
@@ -858,8 +857,7 @@
 
         <div class="ledger-card">
           <div class="ledger-header">
-            <h2>Receipt Chain</h2>
-            <span class="mono small">Ed25519</span>
+            <h2>Receipt Chain</h2><span class="mono small">Ed25519</span>
           </div>
           <div id="receipt-timeline" class="receipt-timeline">
             <p class="empty-state">Issue a mandate to start hash-chained receipts.</p>
@@ -916,7 +914,7 @@
           <li><strong>Identity</strong><span>W3C VC + TrustVC issuer DID (T0 blocked)</span></li>
           <li><strong>Compute</strong><span>Pinned runtime SHA-256 + enclave attestation</span></li>
           <li><strong>Authority</strong><span>FIDO2 passkey required on high-risk writes</span></li>
-          <li><strong>Agent Tax</strong><span>BigInt exact cents: gross = net + tax + fee</span></li>
+          <li><strong>AI Duty</strong><span>BigInt exact cents: gross = net + tax + fee</span></li>
           <li><strong>Kill-Switch</strong><span>Immediate epoch halt · $0 post-revoke leak</span></li>
           <li><strong>Assessor Seam</strong><span>Domain output accuracy audited by agency</span></li>
         </ul>
