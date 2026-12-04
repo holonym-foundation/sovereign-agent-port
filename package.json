@@ -8,6 +8,7 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "start": "node demo/server.mjs",
     "demo": "node demo/server.mjs",
     "test": "node --test core/*.test.mjs demo/test/*.test.mjs connectors/*/test/*.test.mjs",
     "test:customs": "node --test core/customs-tariff-broker.test.mjs",

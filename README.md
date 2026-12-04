@@ -34,7 +34,7 @@ Runs the full `node:test` suite across the Sovereign Agent Port core engine, liv
 npm run demo
 ```
 
-Open **`http://127.0.0.1:3400`** in your browser to walk a minister, procurement officer, or regulator through all 5 Cyber Port Authority lifecycle stages in real time:
+Open **`http://127.0.0.1:3000`** (defaults to `PORT=3000` bound on `0.0.0.0`, with a fast liveness check at `GET /healthz`) in your browser to walk a minister, procurement officer, or regulator through all 5 Cyber Port Authority lifecycle stages in real time:
 
 1. **Agency Officer Authentication & Mandate Issuance** (W3C VC / TrustVC institutional credential verification + delegated spend ceiling & tool allowlist)
 2. **Read-Only Confidential Analysis** (auto-runs under bounded confidential compute + spend-ceiling refusal drill)
@@ -42,7 +42,7 @@ Open **`http://127.0.0.1:3400`** in your browser to walk a minister, procurement
 4. **Instant Kill-Switch Revocation & Verified Post-Revocation Refusal** (revokes mid-flight; proves subsequent agent attempt fails closed with `HTTP 401` and `$0.00` charge)
 5. **Independent Receipt Export & Offline Replay Verification** (exports canonical JSON bundle, verifies SHA-256 chain & Ed25519 signatures offline, and includes a live 1-character tamper detection test)
 
-Click the **AI Customs & Tariff Border (Programmable TAP Broker)** tab (or open **`http://127.0.0.1:3400/#customs`**) to demonstrate live sovereign AI import/export accountability, exact BigInt minor-unit statutory tariff & National Treasury splitting, bounded `1:K` sponsor slot limits, conditional IMDA + Customs Officer FIDO2 passkey dual-sign inspection, and fail-closed border quarantine across `BARBADOS-PORT-01` and `SINGAPORE-PORT-01` schedules.
+Click the **AI Customs & Tariff Border (Programmable TAP Broker)** tab (or open **`http://127.0.0.1:3000/#customs`**) to demonstrate live sovereign AI import/export accountability, exact BigInt minor-unit statutory tariff & National Treasury splitting, bounded `1:K` sponsor slot limits, conditional IMDA + Customs Officer FIDO2 passkey dual-sign inspection, and fail-closed border quarantine across `BARBADOS-PORT-01` and `SINGAPORE-PORT-01` schedules.
 
 ---
 
@@ -50,22 +50,26 @@ Click the **AI Customs & Tariff Border (Programmable TAP Broker)** tab (or open 
 
 ```text
 sovereign-agent-port/
+├── Dockerfile                                # Hardened non-root multi-stage Node 24 Alpine container for Cloud Run
+├── .dockerignore                             # Keeps runtime build context minimal and excludes tests/docs/secrets
 ├── core/
 │   ├── canonical.mjs                         # Deterministic canonical JSON, SHA-256, hash-chain, Ed25519 via node:crypto
 │   ├── port-engine.mjs                       # Complete 5-stage Sovereign Agent Port engine + zero-network offline verifier
 │   ├── customs-tariff-broker.mjs             # Programmable TAP Customs & Tariff Broker (Policy-as-Code, BigInt splits, W3C VC receipts)
 │   └── customs-tariff-broker.test.mjs        # Unit & offline verification tests for customs, tariffs, dual-sign, and quarantine
 ├── demo/
-│   ├── server.mjs                            # Zero-dependency Node 24 ESM HTTP server + institutional & customs REST API
+│   ├── server.mjs                            # Zero-dependency Node 24 ESM HTTP server + institutional & customs REST API + /healthz
 │   ├── public/                               # Clean institutional web console (Mandate Lifecycle + AI Customs & Tariff Border)
-│   └── test/demo.test.mjs                    # Engine & live HTTP server end-to-end test suite
+│   └── test/                                 # Engine, live HTTP server, and Cloud Run deployment-pack verification tests
 ├── connectors/
 │   ├── accountable-agents/                   # Accountable Agents Framework (accountableagents.ai) bundle adapter + offline verifier
 │   ├── imda-aiverify-moonshot/               # Singapore IMDA AI Verify / Moonshot live benchmark connector plugin
 │   └── trustvc-w3c/                          # TrustVC (IMDA TradeTrust) / W3C VC v2.0 institutional issuer & receipt verifier
 ├── deploy/
+│   ├── cloud-run.sh                          # Dry-run-by-default Google Cloud Run deployment helper for port.human.tech
 │   └── single-tenant/                        # Isolated per-country/agency Docker Compose stack, env template & deployment runbook
 └── docs/
+    ├── DEPLOYMENT.md                         # Cloud Run deployment, port.human.tech domain/TLS mapping, and health smoke checks
     ├── PROGRAMMABLE-CUSTOMS-AND-TARIFFS.md   # Institutional briefing: Programmable TAP Brokers for AI Customs & Automated Tariffs
     └── sovereign-ai-procurement-rfp-kit.md   # Executive 10-section Sovereign AI Procurement & RFP Specification Kit
 ```
@@ -82,8 +86,9 @@ sovereign-agent-port/
 
 ---
 
-## Single-Tenant Sovereign Deployment & Procurement Kit
+## Cloud Run & Single-Tenant Sovereign Deployment
 
+- **Cloud Run Public Demonstrator (`port.human.tech`):** See [`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md), [`Dockerfile`](./Dockerfile), and [`deploy/cloud-run.sh`](./deploy/cloud-run.sh) (dry-run by default) for zero-secret Google Cloud Run deployment (`europe-west1`, `min-instances=0`, `max-instances=4`), custom domain/TLS verification, and `/healthz` smoke checks.
 - **Single-Tenant Deployment Template:** See [`deploy/single-tenant/DEPLOYMENT.md`](./deploy/single-tenant/DEPLOYMENT.md), [`docker-compose.sovereign.yml`](./deploy/single-tenant/docker-compose.sovereign.yml), and [`env.sovereign.example`](./deploy/single-tenant/env.sovereign.example) for isolated per-country/agency domestic VPC and HSM/KMS deployment.
 - **Sovereign AI Procurement & RFP Specification Kit:** See [`docs/sovereign-ai-procurement-rfp-kit.md`](./docs/sovereign-ai-procurement-rfp-kit.md) for the complete 10-section executive specification, governance control matrix mapped to UN AI Governance (May 2027) and Singapore IMDA frameworks, and copy-pasteable RFP tender clauses.
 

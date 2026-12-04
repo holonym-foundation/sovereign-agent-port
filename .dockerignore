@@ -1,0 +1,26 @@
+# Version control & CI
+.git
+.github
+.gitignore
+
+# OS & local artifacts
+.DS_Store
+node_modules
+coverage
+*.log
+
+# Local environment & private key files
+.env
+.env.*
+*.pem
+*.key
+
+# Deployment scripts, templates & documentation (not needed in runtime image)
+deploy
+docs
+README.md
+
+# Unit & integration test suites
+**/*.test.mjs
+demo/test
+connectors/*/test
