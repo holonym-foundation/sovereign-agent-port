@@ -1,8 +1,7 @@
 /* ==========================================================================
-   Sovereign Agent Port — Calm Editorial Interactive Client (Zero Deps)
-   Powers the live Border Gate hero, Passport Control SVG tree, Automatic AI
-   Duty visualizer, Guardrails/Compute switcher, Customs Border Simulator,
-   Agency Mandate Console, and Offline Auditor.
+   Sovereign Agent Port — AEX-Style Functional Client (Zero Dependencies)
+   Powers the single-focus Home Border Inspector composer, AI Customs &
+   Tariff Border, 5-Stage Agency Mandate Console, and Compute & Auditor.
    ========================================================================== */
 
 const state = {
@@ -22,61 +21,12 @@ const customsState = {
 };
 
 let activeHeroScenario = 'trade';
-let activeIdentityTier = 'T2';
-let activeTaxPreset = 'export10k';
 
-const IDENTITY_TIERS = {
-  T0: {
-    sponsor: 'Anonymous / Unverified Bot',
-    issuer: 'No Government or Corporate Passport',
-    admitted: false,
-    cap: 0,
-    slots: [],
-    badge: 'BLOCKED AT BORDER',
-    badgeVariant: 'danger',
-    rule: 'Anonymous agents are refused at the gate · $0.00 enters',
-  },
-  T1: {
-    sponsor: 'Verified Individual Sponsor',
-    issuer: 'National Digital ID (W3C VC)',
-    admitted: true,
-    cap: 1,
-    slots: ['Agent 01'],
-    badge: '1:1 CAP',
-    badgeVariant: 'pending',
-    rule: '1 read-only personal agent per verified citizen',
-  },
-  T2: {
-    sponsor: 'Licensed Corporation',
-    issuer: 'Corporate Registry Credential (TrustVC)',
-    admitted: true,
-    cap: 5,
-    slots: ['Agent 01', 'Agent 02', 'Agent 03', 'Agent 04', 'Agent 05'],
-    badge: '1:5 CAP',
-    badgeVariant: 'success',
-    rule: 'Up to 5 commercial agents per verified company',
-  },
-  T3: {
-    sponsor: 'Accredited Sovereign Ministry',
-    issuer: 'Ministry of Finance / Customs Authority',
-    admitted: true,
-    cap: 20,
-    slots: ['Gov 01', 'Gov 02', 'Gov 03', 'Gov 04', '+16 more'],
-    badge: '1:20 CAP',
-    badgeVariant: 'success',
-    rule: 'Up to 20 sovereign agents with officer FIDO2 dual-sign',
-  },
-};
-
-const TAX_PRESETS = {
-  export10k: { actionClass: 'DATA_EXPORT_COMMERCIAL', grossCents: 1000000n },
-  api50k: { actionClass: 'API_SERVICE_EXPORT', grossCents: 5000000n },
-  trade250k: { actionClass: 'DATA_EXPORT_COMMERCIAL', grossCents: 25000000n },
-};
-
-const FALLBACK_POLICIES = {
-  'BARBADOS-PORT-01': { currency: 'USD', symbol: '$', exportTariffBps: 250n, apiTariffBps: 250n, apiVatBps: 1750n, portFeeBps: 100n },
-  'SINGAPORE-PORT-01': { currency: 'SGD', symbol: 'S$', exportTariffBps: 200n, apiTariffBps: 200n, apiVatBps: 900n, portFeeBps: 75n },
+const HERO_PROMPTS = {
+  trade: '$10,000 commercial data export by licensed corp',
+  unlicensed: 'Unlicensed anonymous foreign bot requesting border entry',
+  pii: 'Commercial agent attempting raw citizen PII export',
+  dualsign: 'Strategic dual-use model weights export with officer FIDO2 passkey',
 };
 
 const $ = (id) => document.getElementById(id);
@@ -92,14 +42,6 @@ function escapeHtml(str) {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
-}
-
-function formatMoney(centsBigInt, symbol = '$') {
-  const neg = centsBigInt < 0n;
-  const abs = neg ? -centsBigInt : centsBigInt;
-  const dollars = (abs / 100n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  const cents = (abs % 100n).toString().padStart(2, '0');
-  return `${neg ? '-' : ''}${symbol}${dollars}.${cents}`;
 }
 
 async function api(path, options = {}) {
@@ -157,9 +99,11 @@ function switchView(viewName) {
       tab.setAttribute('aria-selected', name === active ? 'true' : 'false');
     }
   }
+  window.scrollTo({ top: 0, behavior: 'instant' });
   if (active === 'customs' && customsState.policiesById.size === 0) loadCustomsPolicies();
 }
 
+$('btn-brand-home')?.addEventListener('click', () => { window.location.hash = ''; switchView('overview'); });
 document.querySelectorAll('.mode-tab[data-view]').forEach((tab) => {
   tab.addEventListener('click', () => {
     const view = tab.getAttribute('data-view');
@@ -168,145 +112,130 @@ document.querySelectorAll('.mode-tab[data-view]').forEach((tab) => {
   });
 });
 
-$('btn-jump-customs')?.addEventListener('click', () => { window.location.hash = 'customs'; switchView('customs'); });
-$('btn-footer-customs')?.addEventListener('click', () => { window.location.hash = 'customs'; switchView('customs'); });
-$('btn-footer-lifecycle')?.addEventListener('click', () => { window.location.hash = 'lifecycle'; switchView('lifecycle'); });
-$('btn-footer-auditor')?.addEventListener('click', () => { window.location.hash = 'auditor'; switchView('auditor'); });
+$('btn-card-customs')?.addEventListener('click', () => { window.location.hash = 'customs'; switchView('customs'); });
+$('btn-card-lifecycle')?.addEventListener('click', () => { window.location.hash = 'lifecycle'; switchView('lifecycle'); });
+$('btn-verdict-inspect')?.addEventListener('click', () => { window.location.hash = 'customs'; switchView('customs'); });
+$('btn-exp-bb')?.addEventListener('click', () => { setActivePolicyEverywhere('BARBADOS-PORT-01'); window.location.hash = 'customs'; switchView('customs'); });
+$('btn-exp-sg')?.addEventListener('click', () => { setActivePolicyEverywhere('SINGAPORE-PORT-01'); window.location.hash = 'customs'; switchView('customs'); });
+$('btn-exp-compute')?.addEventListener('click', () => { window.location.hash = 'auditor'; switchView('auditor'); });
+$('btn-exp-auditor')?.addEventListener('click', () => { window.location.hash = 'auditor'; switchView('auditor'); });
 
 document.querySelectorAll('.step-rail-btn[data-scroll-target]').forEach((btn) => {
   btn.addEventListener('click', () => $(btn.getAttribute('data-scroll-target'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 });
 
 /* ==========================================================================
-   Hero Interactive Live Border Crossing Stage
+   Home Single-Focus Border Inspector Composer
    ========================================================================== */
 
-function setCheckpoint(id, text, cls) {
-  const el = $(id);
-  if (!el) return;
-  el.textContent = text;
-  el.className = `checkpoint-status ${cls}`;
+function inferScenarioFromText(text) {
+  const lower = (text || '').toLowerCase();
+  if (lower.includes('unlicensed') || lower.includes('anonymous') || lower.includes('t0')) return 'unlicensed';
+  if (lower.includes('pii') || lower.includes('citizen')) return 'pii';
+  if (lower.includes('weight') || lower.includes('dual')) return 'dualsign';
+  return 'trade';
 }
 
-async function runHeroScenario(scnKey, fireLiveApi = true) {
+function showHeroVerdict({ cleared, stamp, summary, metrics }) {
+  const drawer = $('hero-verdict-drawer');
+  drawer.hidden = false;
+  drawer.className = `verdict-drawer ${cleared ? 'is-cleared' : 'is-blocked'}`;
+  $('verdict-stamp').textContent = stamp;
+  $('verdict-summary').textContent = summary;
+  $('verdict-metrics').innerHTML = metrics
+    .map(([k, v]) => `<span>${escapeHtml(k)}: <strong>${escapeHtml(v)}</strong></span>`)
+    .join('');
+}
+
+async function inspectCrossing(scnKey) {
   activeHeroScenario = scnKey;
-  const sched = getActiveSchedule();
-  const card = $('hero-outcome-card');
-
-  if (scnKey === 'trade') {
-    $('hero-in-title').textContent = 'Licensed Trade Agent';
-    $('hero-in-meta').textContent = `Commercial dataset crossing border for ${formatMoney(1000000n, sched.symbol)}`;
-    $('hero-in-tag').textContent = 'Sponsor: Licensed Corp (T2)';
-    setCheckpoint('chk-passport', 'VERIFIED', 'is-pass');
-    setCheckpoint('chk-rules', 'CLEARED', 'is-pass');
-    setCheckpoint('chk-duty', 'COLLECTED', 'is-pass');
-
-    const tax = (1000000n * sched.exportTariffBps) / 10000n;
-    const fee = (1000000n * sched.portFeeBps) / 10000n;
-    const net = 1000000n - tax - fee;
-
-    card.className = 'border-col is-cleared';
-    $('hero-out-stamp').textContent = 'Cleared';
-    $('hero-out-amount').textContent = formatMoney(tax, sched.symbol);
-    $('hero-out-sub').textContent = 'Collected automatically for National Treasury';
-    $('hero-out-breakdown').innerHTML = `<span>Port Fee: ${escapeHtml(formatMoney(fee, sched.symbol))}</span><span>Exporter Net: ${escapeHtml(formatMoney(net, sched.symbol))}</span>`;
-
-    if (fireLiveApi) {
-      const res = await api('/api/customs/scenarios/run', {
-        method: 'POST',
-        body: JSON.stringify({ scenario: 'commercial-data-export-tariff', policyId: customsState.activePolicyId }),
-      });
-      if (res.ok && res.data.run) {
-        customsState.ledgerSummary = res.data.ledgerSummary;
-        renderCustomsLedger();
-        renderCustomsReceiptPanel({
-          title: res.data.run.title,
-          summaryText: res.data.run.summary,
-          receiptVC: res.data.run.result.receiptVC,
-          offlineVerification: res.data.run.offlineVerification,
-        });
-        $('hero-receipt-proof').textContent = `Live API Cleared · Signed Receipt ${shortHash(res.data.run.result.receiptVC.credentialSubject.receiptHash)} · Offline Verified ✓`;
-      }
-    }
-    return;
-  }
+  document.querySelectorAll('#hero-scenario-pills button[data-hero-scn]').forEach((b) => {
+    b.setAttribute('aria-pressed', b.getAttribute('data-hero-scn') === scnKey ? 'true' : 'false');
+  });
 
   if (scnKey === 'unlicensed') {
-    $('hero-in-title').textContent = 'Unlicensed Foreign Bot';
-    $('hero-in-meta').textContent = 'Attempts border entry with no verified corporate sponsor';
-    $('hero-in-tag').textContent = 'Sponsor: None (T0 Anonymous)';
-    setCheckpoint('chk-passport', 'REJECTED', 'is-fail');
-    setCheckpoint('chk-rules', 'HALTED', 'is-skip');
-    setCheckpoint('chk-duty', 'SKIPPED', 'is-skip');
-
-    card.className = 'border-col is-blocked';
-    $('hero-out-stamp').textContent = 'Blocked at Gate';
-    $('hero-out-amount').textContent = `${sched.symbol}0.00`;
-    $('hero-out-sub').textContent = 'No government-verified sponsor credential';
-    $('hero-out-breakdown').innerHTML = '<span>HTTP 403 Refusal</span><span>Signed Audit Proof Kept</span>';
-
-    if (fireLiveApi) {
-      const res = await api('/api/customs/evaluate', {
-        method: 'POST',
-        body: JSON.stringify({
-          policyId: customsState.activePolicyId,
-          actionClass: 'DATA_EXPORT_COMMERCIAL',
-          trustTier: 'T0',
-          declaredValueCents: '1000000',
-          imdaSafetyScore: 95,
-        }),
+    const res = await api('/api/customs/evaluate', {
+      method: 'POST',
+      body: JSON.stringify({
+        policyId: customsState.activePolicyId,
+        actionClass: 'DATA_EXPORT_COMMERCIAL',
+        trustTier: 'T0',
+        declaredValueCents: '1000000',
+        imdaSafetyScore: 95,
+      }),
+    });
+    if (res.data.ledgerSummary) { customsState.ledgerSummary = res.data.ledgerSummary; renderCustomsLedger(); }
+    if (res.data.receiptVC) {
+      renderCustomsReceiptPanel({ title: 'Unlicensed T0 Bot Refused (HTTP 403)', receiptVC: res.data.receiptVC, offlineVerification: res.data.offlineVerification });
+      showHeroVerdict({
+        cleared: false,
+        stamp: 'Blocked at Gate',
+        summary: 'No verified sponsor passport (T0 anonymous refused).',
+        metrics: [
+          ['Status', 'HTTP 403'],
+          ['Transferred', '$0.00'],
+          ['Policy', customsState.activePolicyId],
+          ['Receipt', shortHash(res.data.receiptVC.credentialSubject.receiptHash)],
+        ],
       });
-      if (res.data.ledgerSummary) {
-        customsState.ledgerSummary = res.data.ledgerSummary;
-        renderCustomsLedger();
-      }
-      if (res.data.receiptVC) {
-        renderCustomsReceiptPanel({
-          title: 'Unlicensed T0 Bot Refused at Border (HTTP 403)',
-          receiptVC: res.data.receiptVC,
-          offlineVerification: res.data.offlineVerification,
-        });
-        $('hero-receipt-proof').textContent = `Live API Blocked (HTTP 403) · Quarantine Receipt ${shortHash(res.data.receiptVC.credentialSubject.receiptHash)} · $0.00 Entered`;
-      }
     }
     return;
   }
 
-  // Citizen PII quarantine
-  $('hero-in-title').textContent = 'Citizen Data Export';
-  $('hero-in-meta').textContent = 'Commercial agent tries to move raw citizen records abroad';
-  $('hero-in-tag').textContent = 'Cargo: Protected Citizen PII';
-  setCheckpoint('chk-passport', 'VERIFIED', 'is-pass');
-  setCheckpoint('chk-rules', 'QUARANTINED', 'is-fail');
-  setCheckpoint('chk-duty', 'HALTED', 'is-skip');
+  const scenarioMap = {
+    trade: 'commercial-data-export-tariff',
+    pii: 'restricted-pii-quarantine',
+    dualsign: 'dual-sign-model-weights',
+  };
+  const res = await api('/api/customs/scenarios/run', {
+    method: 'POST',
+    body: JSON.stringify({ scenario: scenarioMap[scnKey] || 'commercial-data-export-tariff', policyId: customsState.activePolicyId }),
+  });
+  if (!res.ok || !res.data.run) return;
 
-  card.className = 'border-col is-blocked';
-  $('hero-out-stamp').textContent = 'Quarantined';
-  $('hero-out-amount').textContent = `${sched.symbol}0.00`;
-  $('hero-out-sub').textContent = 'Citizen data never left national custody';
-  $('hero-out-breakdown').innerHTML = '<span>Zero PII Leaked</span><span>Signed Quarantine VC</span>';
+  const run = res.data.run;
+  const result = run.result;
+  const split = result.tariffSplit;
+  customsState.ledgerSummary = res.data.ledgerSummary;
+  renderCustomsLedger();
+  renderCustomsReceiptPanel({ title: run.title, summaryText: run.summary, receiptVC: result.receiptVC, offlineVerification: run.offlineVerification });
 
-  if (fireLiveApi) {
-    const res = await api('/api/customs/scenarios/run', {
-      method: 'POST',
-      body: JSON.stringify({ scenario: 'restricted-pii-quarantine', policyId: customsState.activePolicyId }),
+  if (result.cleared) {
+    showHeroVerdict({
+      cleared: true,
+      stamp: 'Cleared',
+      summary: `${split.formatted.treasuryTax} collected automatically for National Treasury.`,
+      metrics: [
+        ['Treasury Tax', split.formatted.treasuryTax],
+        ['Port Fee', split.formatted.portFee],
+        ['Exporter Net', split.formatted.exporterNet],
+        ['Offline Audit', run.offlineVerification?.valid ? 'PASS ✓' : 'SIGNED'],
+      ],
     });
-    if (res.ok && res.data.run) {
-      customsState.ledgerSummary = res.data.ledgerSummary;
-      renderCustomsLedger();
-      renderCustomsReceiptPanel({
-        title: res.data.run.title,
-        summaryText: res.data.run.summary,
-        receiptVC: res.data.run.result.receiptVC,
-        offlineVerification: res.data.run.offlineVerification,
-      });
-      $('hero-receipt-proof').textContent = `Live API Quarantined · Signed Refusal ${shortHash(res.data.run.result.receiptVC.credentialSubject.receiptHash)} · Zero PII Leaked`;
-    }
+  } else {
+    showHeroVerdict({
+      cleared: false,
+      stamp: 'Quarantined',
+      summary: 'Protected citizen data blocked from leaving sovereign custody.',
+      metrics: [
+        ['Leaked', '$0.00'],
+        ['Policy', customsState.activePolicyId],
+        ['Reason', (result.refusalReasons || []).join(', ') || 'RESTRICTED_PII'],
+        ['Offline Audit', run.offlineVerification?.valid ? 'PASS ✓' : 'SIGNED'],
+      ],
+    });
   }
 }
 
+$('hero-inspect-form')?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const text = $('hero-inspect-input').value;
+  inspectCrossing(inferScenarioFromText(text));
+});
+
 bindPillGroup('hero-scenario-pills', 'data-hero-scn', null, (scn) => {
-  runHeroScenario(scn, true);
+  if (HERO_PROMPTS[scn]) $('hero-inspect-input').value = HERO_PROMPTS[scn];
+  inspectCrossing(scn);
 });
 
 function setActivePolicyEverywhere(policyId) {
@@ -320,149 +249,13 @@ function setActivePolicyEverywhere(policyId) {
   });
   renderPolicyStrip();
   renderCustomsLedger();
-  renderTaxVisualizer();
-  runHeroScenario(activeHeroScenario, false);
+  if (!$('hero-verdict-drawer').hidden) {
+    inspectCrossing(activeHeroScenario);
+  }
 }
 
 bindPillGroup('hero-jurisdiction-pills', 'data-hero-policy', null, (policyId) => {
   setActivePolicyEverywhere(policyId);
-});
-
-/* ==========================================================================
-   Chapter 1: Calm Identity Tree SVG
-   ========================================================================== */
-
-function renderIdentityTree() {
-  const svg = $('identity-tree-svg');
-  if (!svg) return;
-  const t = IDENTITY_TIERS[activeIdentityTier] || IDENTITY_TIERS.T2;
-  const accent = t.admitted ? '#136840' : '#c92a24';
-  const fill = t.admitted ? '#eef7f2' : '#fdf1f0';
-
-  let bottomHtml = '';
-  if (!t.admitted) {
-    bottomHtml = `
-      <line x1="280" y1="128" x2="280" y2="154" stroke="#c92a24" stroke-width="2" stroke-dasharray="5 4" />
-      <rect x="70" y="156" width="420" height="58" rx="8" fill="#fdf1f0" stroke="#c92a24" stroke-width="1.5" />
-      <text x="280" y="181" text-anchor="middle" font-size="14" font-weight="600" fill="#c92a24">Stopped at the Border Gate</text>
-      <text x="280" y="201" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#5c5a54">0 agent slots · $0.00 allowed · Signed refusal logged</text>
-    `;
-  } else {
-    const count = t.slots.length;
-    const boxW = count === 1 ? 210 : 94;
-    const gap = count === 1 ? 0 : 12;
-    const totalW = count * boxW + (count - 1) * gap;
-    const startX = (560 - totalW) / 2;
-    const midY = 142;
-
-    bottomHtml += `<line x1="280" y1="126" x2="280" y2="${midY}" stroke="#c9c6bc" stroke-width="1.5" />`;
-    if (count > 1) {
-      bottomHtml += `<line x1="${startX + boxW / 2}" y1="${midY}" x2="${startX + totalW - boxW / 2}" y2="${midY}" stroke="#c9c6bc" stroke-width="1.5" />`;
-    }
-
-    t.slots.forEach((label, idx) => {
-      const x = startX + idx * (boxW + gap);
-      const cx = x + boxW / 2;
-      const isMore = label.startsWith('+');
-      bottomHtml += `
-        <line x1="${cx}" y1="${midY}" x2="${cx}" y2="160" stroke="#c9c6bc" stroke-width="1.5" />
-        <rect x="${x}" y="160" width="${boxW}" height="52" rx="8" fill="${isMore ? '#141413' : '#f7f6f2'}" stroke="${isMore ? '#141413' : '#d6d3c9'}" stroke-width="1.2" />
-        <text x="${cx}" y="184" text-anchor="middle" font-size="12.5" font-weight="600" fill="${isMore ? '#ffffff' : '#141413'}">${escapeHtml(label)}</text>
-        <text x="${cx}" y="201" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" fill="${isMore ? '#b8b5ab' : '#136840'}">${isMore ? 'CAPPED' : 'LICENSED'}</text>
-      `;
-    });
-  }
-
-  svg.innerHTML = `
-    <rect x="90" y="10" width="380" height="56" rx="8" fill="#f7f6f2" stroke="#141413" stroke-width="1.4" />
-    <text x="280" y="34" text-anchor="middle" font-size="15" font-weight="600" fill="#141413">${escapeHtml(t.sponsor)}</text>
-    <text x="280" y="53" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" fill="#5c5a54">${escapeHtml(t.issuer)}</text>
-
-    <line x1="280" y1="66" x2="280" y2="90" stroke="#c9c6bc" stroke-width="1.5" />
-
-    <rect x="130" y="90" width="300" height="36" rx="18" fill="${fill}" stroke="${accent}" stroke-width="1.4" />
-    <text x="280" y="112" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="${accent}">${t.admitted ? `PASSPORT VERIFIED · MAX ${t.cap} AGENT${t.cap > 1 ? 'S' : ''}` : 'NO PASSPORT · REFUSED (HTTP 403)'}</text>
-
-    ${bottomHtml}
-  `;
-
-  $('id-diagram-rule').textContent = t.rule;
-  setBadge('id-diagram-badge', t.badge, t.badgeVariant);
-}
-
-bindPillGroup('id-tier-pills', 'data-id-tier', null, (tier) => {
-  activeIdentityTier = tier;
-  renderIdentityTree();
-});
-
-/* ==========================================================================
-   Chapter 2: Calm Giant Money Split Visualizer
-   ========================================================================== */
-
-function getActiveSchedule() {
-  const live = customsState.policiesById.get(customsState.activePolicyId);
-  const fb = FALLBACK_POLICIES[customsState.activePolicyId] || FALLBACK_POLICIES['BARBADOS-PORT-01'];
-  if (!live) return fb;
-  const exp = live.actionSchedules.DATA_EXPORT_COMMERCIAL;
-  const apiRule = live.actionSchedules.API_SERVICE_EXPORT;
-  return {
-    currency: live.currency,
-    symbol: live.currency === 'SGD' ? 'S$' : '$',
-    exportTariffBps: BigInt(exp.exportTariffBps),
-    apiTariffBps: BigInt(apiRule.exportTariffBps),
-    apiVatBps: BigInt(apiRule.vatBps),
-    portFeeBps: BigInt(exp.portInspectionFeeBps),
-  };
-}
-
-function renderTaxVisualizer() {
-  const preset = TAX_PRESETS[activeTaxPreset] || TAX_PRESETS.export10k;
-  const sched = getActiveSchedule();
-  const gross = preset.grossCents;
-  const isApi = preset.actionClass === 'API_SERVICE_EXPORT';
-  const tariffBps = isApi ? sched.apiTariffBps : sched.exportTariffBps;
-  const vatBps = isApi ? sched.apiVatBps : 0n;
-  const portBps = sched.portFeeBps;
-
-  const treasuryCents = (gross * (tariffBps + vatBps)) / 10000n;
-  const portCents = (gross * portBps) / 10000n;
-  const netCents = gross - treasuryCents - portCents;
-
-  const taxPct = Number(tariffBps + vatBps) / 100;
-  const portPct = Number(portBps) / 100;
-  const netPct = 100 - taxPct - portPct;
-
-  $('tax-gross-display').textContent = formatMoney(gross, sched.symbol);
-  setBadge('tax-diagram-badge', `${customsState.activePolicyId} · ${sched.currency}`, 'success');
-
-  $('tax-bar-net').style.width = `${netPct.toFixed(2)}%`;
-  $('tax-bar-tax').style.width = `${Math.max(taxPct, 3).toFixed(2)}%`;
-  $('tax-bar-fee').style.width = `${Math.max(portPct, 2).toFixed(2)}%`;
-
-  $('tax-fig-treasury').textContent = formatMoney(treasuryCents, sched.symbol);
-  $('tax-sub-treasury').textContent = isApi
-    ? `${(Number(tariffBps) / 100).toFixed(1)}% Tariff + ${(Number(vatBps) / 100).toFixed(1)}% VAT`
-    : `${taxPct.toFixed(2)}% Export Tariff`;
-  $('tax-fig-port').textContent = formatMoney(portCents, sched.symbol);
-  $('tax-sub-port').textContent = `${portPct.toFixed(2)}% Inspection Fee`;
-  $('tax-fig-net').textContent = formatMoney(netCents, sched.symbol);
-  $('tax-sub-net').textContent = `${netPct.toFixed(2)}% Net`;
-
-  $('tax-diagram-equation').textContent = `Exact cents: ${gross.toString()} = ${netCents.toString()} + ${treasuryCents.toString()} + ${portCents.toString()}`;
-}
-
-bindPillGroup('tax-preset-pills', 'data-tax-preset', null, (preset) => {
-  activeTaxPreset = preset;
-  renderTaxVisualizer();
-});
-
-/* ==========================================================================
-   Chapter 3: Guardrails vs Compute Toggle
-   ========================================================================== */
-
-bindPillGroup('infra-mode-pills', 'data-infra-mode', null, (mode) => {
-  $('infra-panel-guardrails').hidden = mode !== 'guardrails';
-  $('infra-panel-compute').hidden = mode !== 'compute';
 });
 
 /* ==========================================================================
@@ -472,7 +265,7 @@ bindPillGroup('infra-mode-pills', 'data-infra-mode', null, (mode) => {
 async function loadHealth() {
   const res = await api('/api/health');
   if (res.ok) {
-    $('port-meta').innerHTML = `<span class="live-dot" aria-hidden="true"></span><span>${escapeHtml(res.data.portId)} · Online</span>`;
+    $('port-meta').innerHTML = `<span class="live-dot" aria-hidden="true"></span><span>${escapeHtml(res.data.portId)}</span>`;
   }
 }
 
@@ -539,14 +332,8 @@ function renderCustomsLedger() {
       const split = s.statutoryTariffSplit;
       return `
         <div class="receipt-item ${cls}" data-customs-idx="${idx}" style="cursor: pointer;">
-          <div class="receipt-top">
-            <strong class="mono">#${s.sequence} ${escapeHtml(s.decision)}</strong>
-            <span class="mono">${escapeHtml(split.formatted.gross)}</span>
-          </div>
-          <div class="receipt-meta">
-            <div>${escapeHtml(s.actionClass)} · ${escapeHtml(s.trustTier)} · Tax <strong>${escapeHtml(split.formatted.treasuryTax)}</strong></div>
-            <div class="mono">VC: ${escapeHtml(shortHash(s.receiptHash))}</div>
-          </div>
+          <div class="receipt-top"><strong class="mono">#${s.sequence} ${escapeHtml(s.decision)}</strong><span class="mono">${escapeHtml(split.formatted.gross)}</span></div>
+          <div class="receipt-meta"><div>${escapeHtml(s.actionClass)} · ${escapeHtml(s.trustTier)} · Tax <strong>${escapeHtml(split.formatted.treasuryTax)}</strong></div><div class="mono">${escapeHtml(shortHash(s.receiptHash))}</div></div>
         </div>
       `;
     })
@@ -635,7 +422,6 @@ async function loadCustomsPolicies() {
   $('customs-policy-select').value = customsState.activePolicyId;
   renderPolicyStrip();
   renderCustomsLedger();
-  renderTaxVisualizer();
 }
 
 async function runCustomsScenario(scenarioId) {
@@ -828,7 +614,7 @@ $('btn-run-read').addEventListener('click', async () => {
   await refreshMandateState();
   if (!res.data.admitted) { setBadge('status-stage-2', `Refused (${res.status})`, 'danger'); showBox('output-stage-2', `<strong>Refused:</strong> ${escapeHtml(res.data.reason)} ($0.00).`, 'error'); return; }
   setBadge('status-stage-2', 'Signed', 'success');
-  showBox('output-stage-2', `<strong>Enclave Read Complete ($3.25)</strong>`, 'ok');
+  showBox('output-stage-2', '<strong>Enclave Read Complete ($3.25)</strong>', 'ok');
 });
 
 $('btn-test-ceiling').addEventListener('click', async () => {
@@ -868,10 +654,10 @@ async function resolveProposal(decision) {
   await refreshMandateState();
   if (decision === 'approve' && res.data.executed) {
     setBadge('status-stage-3', 'Passkey Approved', 'success');
-    showBox('output-stage-3', `<strong>FIDO2 Approved &amp; Executed ($6.50)</strong>`, 'ok');
+    showBox('output-stage-3', '<strong>FIDO2 Approved &amp; Executed ($6.50)</strong>', 'ok');
   } else {
     setBadge('status-stage-3', 'Denied', 'danger');
-    showBox('output-stage-3', `<strong>Write Denied ($0.00)</strong>`, 'warn');
+    showBox('output-stage-3', '<strong>Write Denied ($0.00)</strong>', 'warn');
   }
 }
 
@@ -952,7 +738,7 @@ $('btn-download-json').addEventListener('click', () => {
 $('btn-reset-demo').addEventListener('click', () => window.location.reload());
 
 /* ==========================================================================
-   View 04 · Offline Auditor
+   View 04 · Compute & Offline Auditor
    ========================================================================== */
 
 $('btn-auditor-load-mandate').addEventListener('click', async () => {
@@ -988,11 +774,8 @@ $('btn-auditor-verify').addEventListener('click', async () => {
    Bootstrap
    ========================================================================== */
 
-renderIdentityTree();
-renderTaxVisualizer();
 loadHealth();
 loadCustomsPolicies();
-runHeroScenario('trade', false);
 
 const initialHash = window.location.hash.replace(/^#/, '');
 if (['customs', 'lifecycle', 'auditor'].includes(initialHash)) {
